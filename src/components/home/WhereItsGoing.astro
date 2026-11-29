@@ -1,0 +1,107 @@
+---
+/* The platform in one short section (the founder's brainstorm, 2026-11-29): the homepage now
+   leads with first paying customers, so the platform's three layers, the eight stages, the AI
+   workforce and the connected Brain move to their own pages (/platform, /how-it-works,
+   /ai-workforce). Each status here matches src/data/workers.ts and the Platform section: check the
+   live product before marking anything Early Access. */
+import Icon from "../Icon.astro";
+import { routes } from "../../config/site";
+
+const parts: { name: string; status: string; live: boolean; text: string }[] = [
+  { name: "Business Brain", status: "Early Access", live: true, text: "Remembers your business: your idea, your customers and what they said." },
+  { name: "Research and Product Workers", status: "Early Access", live: true, text: "Find customers and evidence, and turn what customers ask for into plans." },
+  { name: "Marketing, Sales, Finance, Operations and Customer Success Workers", status: "Planned", live: false, text: "Join the same Brain as SoloFactory grows." },
+  { name: "Founder Brain", status: "Planned", live: false, text: "Understands you: your goals, preferences and decisions." },
+];
+---
+
+<section class="section section--line going" id="platform" aria-labelledby="going-title">
+  <div class="container going__grid">
+    <div data-reveal>
+      <p class="eyebrow">Where it's going</p>
+      <h2 class="h2" id="going-title">
+        One connected Brain. <span class="soft">An entire AI workforce, built step by step.</span>
+      </h2>
+      <div class="prose">
+        <p>
+          Behind the guidance is a Brain that remembers your business, and specialised AI Workers
+          that do the work you approve. Nothing runs until you say so.
+        </p>
+        <p><strong>You lead. Your Brain understands. Your AI Workers execute.</strong></p>
+      </div>
+      <ul class="going__links">
+        <li><a class="text-link" href={routes.platform} data-track="cta_going_platform">Explore the Platform <Icon name="arrow-right" /></a></li>
+        <li><a class="text-link" href={routes.howItWorks} data-track="cta_going_how_it_works">The whole journey <Icon name="arrow-right" /></a></li>
+        <li><a class="text-link" href={routes.workforce} data-track="cta_going_workforce">Meet every AI Worker <Icon name="arrow-right" /></a></li>
+      </ul>
+    </div>
+
+    <ul class="going__parts" data-reveal>
+      {parts.map((p) => (
+        <li class="going__part">
+          <div class="going__head">
+            <span class="going__name">{p.name}</span>
+            <span class:list={["status", p.live ? "status--live" : "status--planned"]}>{p.status}</span>
+          </div>
+          <p class="muted">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .going__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 6vw, 80px);
+  }
+
+  .going__grid .prose {
+    margin-top: 20px;
+  }
+
+  .going__links {
+    display: grid;
+    gap: 10px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .going__parts {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .going__part {
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .going__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 6px;
+  }
+
+  .going__name {
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .going__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

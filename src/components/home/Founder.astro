@@ -3,7 +3,9 @@ import Icon from "../Icon.astro";
 import { routes } from "../../config/site";
 
 /* Section 9: why the founder is building SoloFactory AI, in the founder's own words
-   (2026-11-20; kept exactly, the founder confirmed on 2026-11-22). Only facts the founder gave.
+   (2026-11-20; kept exactly, the founder confirmed on 2026-11-22). On 2026-11-29 the founder
+   asked to add the story's details: Mind PLM, about $100K, and what blocked them (the lessons
+   the founder gave). Only facts the founder gave.
    This is also the "counter-vision": what happens when the problem stays unsolved. */
 ---
 
@@ -29,12 +31,20 @@ import { routes } from "../../config/site";
       </h2>
 
       <div class="founder__letter">
-        <p>For four years, I bootstrapped a startup.</p>
-        <p class="founder__strong">I spent my whole savings. I sold my gold. I sold my property.</p>
-        <p>Still, I wasn't able to make it a sustainable business. But I know exactly what blocked me.</p>
+        <p>For four years, I bootstrapped Mind PLM, an inventory software startup.</p>
+        <p class="founder__strong">I spent my whole savings. I sold my gold. I sold my property. About $100K in all.</p>
+        <p>Still, I wasn't able to make it a sustainable business. But I know exactly what blocked me:</p>
+        <ul class="founder__blockers">
+          <li>I built the full product before a small first version.</li>
+          <li>I didn't keep improving it with customers, week by week.</li>
+          <li>I never had 5 to 10 early customers working with me.</li>
+          <li>I had no mentors and no investors.</li>
+        </ul>
+        <p>Today anyone can build a product with AI. Getting customers to pay for it is still the hard part.</p>
         <p>
-          I want to solve exactly that problem for the new generation of entrepreneurs, and help
-          create 1 million sustainable businesses. That is why I am building SoloFactory AI.
+          I want to solve exactly that problem for the new generation of entrepreneurs, so they don't
+          make my $100K mistake, and help create 1 million sustainable businesses. That is why I am
+          building SoloFactory AI.
         </p>
       </div>
 
@@ -86,6 +96,14 @@ import { routes } from "../../config/site";
   .founder__strong {
     color: var(--text);
     font-weight: 600;
+  }
+
+  .founder__blockers {
+    display: grid;
+    gap: 6px;
+    margin: -6px 0 0;
+    padding-left: 22px;
+    color: var(--text);
   }
 
   .founder__sign {

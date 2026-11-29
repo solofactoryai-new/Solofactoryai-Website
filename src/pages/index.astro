@@ -1,33 +1,32 @@
 ---
-/* The homepage (website rebuild brief, part 3, 2026-11-22), in the brief's order: hero, the
-   vision, the problem, the platform and its three layers, how it works, the AI workforce, the
-   connected Brain, the founder, the ambition, and the call to action. The sign-up form lives on
-   /early-access. */
+/* The homepage. The rebuild brief (2026-11-22) set the vision, the brand line and the founder's
+   message ladder; the founder's brainstorm on 2026-11-29 kept them and changed the order so a
+   founder sees what SoloFactory does today: the hero (vision unchanged), where it starts (first
+   paying customers), the founder's story, the problem, why we exist, where it's going (the
+   platform, condensed; its full pages stay), the ambition, and the call to action. The sign-up
+   form lives on /early-access. Platform, Journey, Workforce and ConnectedBrain are no longer on
+   the homepage; their content lives on /platform, /how-it-works and /ai-workforce. */
 import Page from "../layouts/Page.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import Ambition from "../components/home/Ambition.astro";
-import ConnectedBrain from "../components/home/ConnectedBrain.astro";
+import FirstCustomers from "../components/home/FirstCustomers.astro";
 import Founder from "../components/home/Founder.astro";
 import Future from "../components/home/Future.astro";
 import Hero from "../components/home/Hero.astro";
-import Journey from "../components/home/Journey.astro";
-import Platform from "../components/home/Platform.astro";
 import Problem from "../components/home/Problem.astro";
-import Workforce from "../components/home/Workforce.astro";
+import WhereItsGoing from "../components/home/WhereItsGoing.astro";
 ---
 
 <Page
   title="SoloFactory AI — Build Your Business. Not Your Team."
-  description="One entrepreneur. One connected Brain. An entire AI workforce. Discover how SoloFactory AI is building a new way to turn ideas into businesses."
+  description="Imagine a world where anyone can own a company that pays them. It starts with your first paying customers: SoloFactory AI helps founders find the people who need what they built, and get paid."
 >
   <Hero />
-  <Future />
-  <Problem />
-  <Platform />
-  <Journey />
-  <Workforce />
-  <ConnectedBrain />
+  <FirstCustomers />
   <Founder />
+  <Problem />
+  <Future />
+  <WhereItsGoing />
   <Ambition />
   <CtaBand track="cta_home_final" />
 </Page>
