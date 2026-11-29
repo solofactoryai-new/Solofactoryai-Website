@@ -135,19 +135,20 @@ const groups = [
     container-type: inline-size;
     overflow: hidden;
     margin-top: 32px;
+    padding-bottom: clamp(24px, 4vw, 48px);
     color: #dcdcdc;
   }
 
+  /* Shown in full since 2026-11-29: the founder read the cropped version as broken. */
   .footer__giant-row {
     display: flex;
     align-items: center;
     gap: 0.18em;
     font-size: 13.2cqi;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.15;
     letter-spacing: -0.045em;
     white-space: nowrap;
-    transform: translateY(18%);
   }
 
   .footer__giant-mark {
