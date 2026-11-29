@@ -2,6 +2,7 @@
 /* The footer, on light grey as in the product: the logo and mission, links to the homepage
    sections, and the closing statement. Only links that lead somewhere real: no privacy, terms
    or social links until those pages and accounts exist (brief: footer). */
+import AskAi from "./AskAi.astro";
 import Logo from "./Logo.astro";
 import { routes } from "../config/site";
 
@@ -37,6 +38,7 @@ const groups = [
           Making sustainable business ownership accessible to more people, with a connected Brain
           and an AI workforce.
         </p>
+        <AskAi />
       </div>
       {groups.map((g) => (
         <nav class="footer__group" aria-label={g.title}>

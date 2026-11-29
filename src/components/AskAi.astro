@@ -1,0 +1,103 @@
+---
+/* "Ask AI about SoloFactory AI": five assistants, each opening with a question about
+   SoloFactory AI already typed (src/data/askAi.ts). Gemini cannot take a typed question in its
+   address, so its link also copies the question and says so. */
+import { askAiQuestion, assistants } from "../data/askAi";
+
+const q = encodeURIComponent(askAiQuestion);
+const links = assistants.map((a) => ({ ...a, href: a.copy ? a.base : `${a.base}${q}` }));
+---
+
+<div class="ask-ai">
+  <p class="ask-ai__title">Ask AI about SoloFactory AI</p>
+  <ul class="ask-ai__list">
+    {links.map((a) => (
+      <li>
+        <a
+          class="ask-ai__link"
+          href={a.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={a.copy ? `Ask ${a.name} about SoloFactory AI (opens in a new tab and copies the question)` : `Ask ${a.name} about SoloFactory AI (opens in a new tab)`}
+          title={a.name}
+          data-ask-copy={a.copy ? askAiQuestion : undefined}
+          data-track={`ask_ai_${a.name.toLowerCase()}`}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" set:html={a.icon} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="ask-ai__note" role="status" hidden>Question copied. Paste it into Gemini.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-ask-copy]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const text = link.dataset.askCopy ?? "";
+      const note = link.closest(".ask-ai")?.querySelector<HTMLElement>(".ask-ai__note");
+      navigator.clipboard?.writeText(text).then(
+        () => {
+          if (note) note.hidden = false;
+        },
+        () => {},
+      );
+    });
+  });
+</script>
+
+<style>
+  .ask-ai {
+    margin-top: 28px;
+  }
+
+  .ask-ai__title {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .ask-ai__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ask-ai__link {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .ask-ai__link:hover {
+    border-color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .ask-ai__link:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .ask-ai__link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ask-ai__note {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+</style>
