@@ -1,35 +1,39 @@
 /* Where the investor interest form on /investors sends its answers (the founder's request,
    2026-11-29, modelled on cura.cx/investors).
 
-   googleForm: the founder's own Google Form for investor interest, once created. Each field's
-   ID ("entry.123...") comes from the form's public page (FB_PUBLIC_LOAD_DATA_). Until formId is
-   filled in, the page checks the answers and then says plainly that nothing was sent, as the
-   early-access form does. Google drops an answer it does not accept, without telling anyone, so
-   the Google Form must accept everything this page sends: no required question the page does not
-   send, and "Investor type" and "Indicative range" as Short answer (or with exactly the options
-   below). */
+   googleForm: the founder's Google Form. Each field's ID ("entry.123...") comes from the
+   form's public page (FB_PUBLIC_LOAD_DATA_). Google drops an answer it does not accept, without
+   telling anyone, so the form must accept everything this page sends, and must not require
+   sign-in (Settings, Responses: collect email "Do not collect", no "Limit to 1 response"). */
+/* Connected 2026-11-29 to the founder's form (its title reads "Contact information"). Name,
+   Email, Company and Investor type are required there, so the page requires them too. Investor
+   type is multiple choice: each value below must match a choice in the Google Form exactly,
+   including the trailing comma in "Accelerator or Incubator,". Change both together. There is
+   no Consent question (the tick box stays on the page), and Message goes to the form's
+   "Comments" paragraph question. */
 export const investorForm = {
-  formId: "",
+  formId: "1FAIpQLSeqQiBM2CFo5O9oq6Yc6VBcZbytMjz-RXWAhmMlrR8NOBVOsw",
   entries: {
-    name: "",
-    email: "",
-    organisation: "",
-    role: "",
-    country: "",
-    type: "",
-    range: "",
-    message: "",
+    name: "entry.2005620554",
+    email: "entry.1045781291",
+    organisation: "entry.1065046570",
+    role: "entry.1166974658",
+    country: "entry.1434435541",
+    type: "entry.1201830457",
+    range: "entry.2091240148",
+    message: "entry.839337160",
     consent: "",
   },
 };
 
+/* label: what the page shows; value: the Google Form's choice, sent exactly. */
 export const investorTypes = [
-  "Angel investor",
-  "Venture capital fund",
-  "Accelerator or incubator",
-  "Family office",
-  "Corporate",
-  "Other",
+  { label: "Angel investor", value: "Angel" },
+  { label: "Venture capital fund", value: "VC fund" },
+  { label: "Accelerator or incubator", value: "Accelerator or Incubator," },
+  { label: "Family office", value: "Family office" },
+  { label: "Corporate", value: "Corporate" },
+  { label: "Other", value: "Others" },
 ];
 
 export const investmentRanges = [

@@ -57,7 +57,8 @@ const facts = [
           <div class="inv-form__row">
             <div class="field">
               <label for="inv-org">Company, fund or organisation</label>
-              <input id="inv-org" name="organisation" type="text" autocomplete="organization" maxlength="150" />
+              <input id="inv-org" name="organisation" type="text" autocomplete="organization" maxlength="150" required placeholder="If you invest personally, write Independent" aria-describedby="inv-org-error" />
+              <p class="field__error" id="inv-org-error" data-error-for="organisation"></p>
             </div>
             <div class="field">
               <label for="inv-role">Role or title</label>
@@ -75,7 +76,7 @@ const facts = [
               <label for="inv-type">Investor type</label>
               <select id="inv-type" name="type" required aria-describedby="inv-type-error">
                 <option value="">Select investor type</option>
-                {investorTypes.map((t) => <option value={t}>{t}</option>)}
+                {investorTypes.map((t) => <option value={t.value}>{t.label}</option>)}
               </select>
               <p class="field__error" id="inv-type-error" data-error-for="type"></p>
             </div>

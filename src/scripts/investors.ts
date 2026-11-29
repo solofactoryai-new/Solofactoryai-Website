@@ -25,6 +25,7 @@ export function validate(f: Fields): Partial<Record<keyof Fields, string>> {
   if (f.name.trim().length < 2) errors.name = "Please enter your name.";
   if (!f.email.trim()) errors.email = "Please enter your email address.";
   else if (!EMAIL.test(f.email.trim())) errors.email = "Please enter a valid email address, like name@fund.com.";
+  if (f.organisation.trim().length < 2) errors.organisation = "Please enter your company, fund or organisation, or write Independent.";
   if (f.country.trim().length < 2) errors.country = "Please tell us your country or region.";
   if (!f.type) errors.type = "Please choose the kind of investor you are.";
   if (!f.consent) errors.consent = "Please agree, so we can reply to you.";
