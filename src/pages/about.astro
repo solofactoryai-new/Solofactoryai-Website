@@ -6,6 +6,7 @@
    agreement and the founder's wording. */
 import Page from "../layouts/Page.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
+import FounderLinks from "../components/FounderLinks.astro";
 import { routes } from "../config/site";
 
 const beliefs = [
@@ -44,10 +45,13 @@ const beliefs = [
             why I am building SoloFactory AI.
           </p>
         </div>
-        <p class="sign">
-          <span class="sign__name">Rajesh Dayalan</span>
-          <span class="sign__role">Founder, SoloFactory AI</span>
-        </p>
+        <div class="sign">
+          <p class="sign__who">
+            <span class="sign__name">Rajesh Dayalan</span>
+            <span class="sign__role">Founder, SoloFactory AI</span>
+          </p>
+          <FounderLinks />
+        </div>
       </div>
       <figure class="about-hero__photo">
         <img
@@ -158,11 +162,19 @@ const beliefs = [
   }
 
   .sign {
-    display: grid;
-    gap: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
     margin-top: 32px;
     padding-top: 24px;
     border-top: 1px solid var(--border);
+  }
+
+  .sign__who {
+    display: grid;
+    gap: 2px;
   }
 
   .sign__name {

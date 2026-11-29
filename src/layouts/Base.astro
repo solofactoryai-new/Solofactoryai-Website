@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/inter";
 import "../styles/global.css";
+import { founderLinks, founderName } from "../data/founder";
 import { socials } from "../data/socials";
 
 interface Props {
@@ -52,7 +53,7 @@ const ogImage = new URL("/og.png", Astro.site);
       description,
       slogan: "Build Your Business. Not Your Team.",
       email: "support@solofactory.ai",
-      founder: { "@type": "Person", name: "Rajesh Dayalan" },
+      founder: { "@type": "Person", name: founderName, sameAs: founderLinks.map((l) => l.href) },
       sameAs: socials.filter((s) => s.href).map((s) => s.href),
     })} />
     <script is:inline>document.documentElement.classList.add("js");</script>

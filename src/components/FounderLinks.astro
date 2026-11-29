@@ -1,0 +1,55 @@
+---
+/* The founder's social accounts (src/data/founder.ts), as small icons beside the signature. */
+import { founderLinks, founderName } from "../data/founder";
+import { socials } from "../data/socials";
+
+const items = founderLinks.map((l) => ({ ...l, icon: socials.find((s) => s.name === l.name)?.icon ?? "" }));
+---
+
+<ul class="founder-links" aria-label={`${founderName} on social media`}>
+  {items.map((l) => (
+    <li>
+      <a class="founder-links__link" href={l.href} target="_blank" rel="noopener noreferrer me" aria-label={`${founderName} on ${l.name} (opens in a new tab)`} title={`${founderName} on ${l.name}`} data-track={`founder_${l.name.toLowerCase()}`}>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" set:html={l.icon} />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .founder-links {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .founder-links__link {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .founder-links__link:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .founder-links__link:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .founder-links__link svg {
+    width: 18px;
+    height: 18px;
+  }
+</style>

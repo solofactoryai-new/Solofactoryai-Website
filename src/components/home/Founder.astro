@@ -1,4 +1,5 @@
 ---
+import FounderLinks from "../FounderLinks.astro";
 import Icon from "../Icon.astro";
 import { routes } from "../../config/site";
 
@@ -48,10 +49,13 @@ import { routes } from "../../config/site";
         </p>
       </div>
 
-      <p class="founder__sign">
-        <span class="founder__name">Rajesh Dayalan</span>
-        <span class="founder__role">Founder, SoloFactory AI</span>
-      </p>
+      <div class="founder__sign">
+        <p class="founder__who">
+          <span class="founder__name">Rajesh Dayalan</span>
+          <span class="founder__role">Founder, SoloFactory AI</span>
+        </p>
+        <FounderLinks />
+      </div>
       <a class="text-link founder__more" href={routes.about}>Read our story <Icon name="arrow-right" /></a>
     </div>
   </div>
@@ -107,11 +111,19 @@ import { routes } from "../../config/site";
   }
 
   .founder__sign {
-    display: grid;
-    gap: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
     margin-top: 36px;
     padding-top: 24px;
     border-top: 1px solid var(--border);
+  }
+
+  .founder__who {
+    display: grid;
+    gap: 2px;
   }
 
   .founder__more {
