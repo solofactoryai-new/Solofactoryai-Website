@@ -12,7 +12,12 @@
    no Consent question (the tick box stays on the page), and Message goes to the form's
    "Comments" paragraph question. */
 export const investorForm = {
-  formId: "1FAIpQLSeqQiBM2CFo5O9oq6Yc6VBcZbytMjz-RXWAhmMlrR8NOBVOsw",
+  /* Paused 2026-11-29: the founder's hand-made form (1FAIpQLSeqQiBM2CFo5O9oq6Yc6VBcZbytMjz-RXWAhmMlrR8NOBVOsw)
+     refuses answers posted from another website (HTTP 401), and the page cannot see that, so it
+     would thank investors for answers that never arrive. With formId empty the page says plainly
+     that nothing was sent and gives the email address. Put the script-made form's ID here (and
+     its entry IDs below) once it is created. */
+  formId: "",
   entries: {
     name: "entry.2005620554",
     email: "entry.1045781291",
