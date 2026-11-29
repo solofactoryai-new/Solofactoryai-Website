@@ -41,10 +41,12 @@ export const investorTypes = [
   { label: "Other", value: "Others" },
 ];
 
+/* The founder's ranges (2026-11-29), exactly as in the Google Form's choices. */
 export const investmentRanges = [
   "Under $25K",
   "$25K to $100K",
   "$100K to $500K",
-  "Over $500K",
+  "$500K to $1M",
+  "Over $1M",
   "Prefer not to say",
 ];
