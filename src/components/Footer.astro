@@ -39,8 +39,6 @@ const groups = [
           Making sustainable business ownership accessible to more people, with a connected Brain
           and an AI workforce.
         </p>
-        <AskAi />
-        <div class="footer__socials"><Socials /></div>
       </div>
       {groups.map((g) => (
         <nav class="footer__group" aria-label={g.title}>
@@ -50,6 +48,12 @@ const groups = [
           </ul>
         </nav>
       ))}
+    </div>
+
+    <!-- One line (the founder's layout, 2026-11-29): social icons on the left, Ask AI on the right. -->
+    <div class="footer__connect">
+      <div class="footer__socials"><Socials /></div>
+      <AskAi />
     </div>
 
     <div class="footer__base">
@@ -128,15 +132,24 @@ const groups = [
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px 24px;
-    margin-top: 56px;
+    margin-top: 32px;
     padding-top: 24px;
     border-top: 1px solid var(--border);
     color: var(--text-tertiary);
     font-size: 13px;
   }
 
+  .footer__connect {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-top: 48px;
+  }
+
   .footer__socials {
-    margin: 20px 0 0 -10px;
+    margin-left: -10px;
   }
 
   .footer__socials:empty {

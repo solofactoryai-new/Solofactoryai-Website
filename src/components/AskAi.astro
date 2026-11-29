@@ -47,12 +47,15 @@ const links = assistants.map((a) => ({ ...a, href: a.copy ? a.base : `${a.base}$
 </script>
 
 <style>
+  /* Title and icons on one line, at the right end of the footer's connect row. */
   .ask-ai {
-    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
   }
 
   .ask-ai__title {
-    margin-bottom: 12px;
     color: var(--text-secondary);
     font-size: 15px;
   }
@@ -96,7 +99,7 @@ const links = assistants.map((a) => ({ ...a, href: a.copy ? a.base : `${a.base}$
   }
 
   .ask-ai__note {
-    margin-top: 10px;
+    flex-basis: 100%;
     color: var(--text-secondary);
     font-size: 13px;
   }
