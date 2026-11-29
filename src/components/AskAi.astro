@@ -1,7 +1,7 @@
 ---
 /* "Ask AI about SoloFactory AI": five assistants, each opening with a question about
-   SoloFactory AI already typed (src/data/askAi.ts). Gemini cannot take a typed question in its
-   address, so its link also copies the question and says so. */
+   SoloFactory AI already typed (src/data/askAi.ts). An assistant marked copy (none today) gets
+   the question copied instead, with a note. */
 import { askAiQuestion, assistants } from "../data/askAi";
 
 const q = encodeURIComponent(askAiQuestion);
@@ -28,7 +28,7 @@ const links = assistants.map((a) => ({ ...a, href: a.copy ? a.base : `${a.base}$
       </li>
     ))}
   </ul>
-  <p class="ask-ai__note" role="status" hidden>Question copied. Paste it into Gemini.</p>
+  {links.some((a) => a.copy) && <p class="ask-ai__note" role="status" hidden>Question copied. Paste it in.</p>}
 </div>
 
 <script>
