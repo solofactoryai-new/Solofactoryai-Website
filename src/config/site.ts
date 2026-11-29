@@ -15,16 +15,18 @@ export const routes = {
   vision: "/vision",
   about: "/about",
   earlyAccess: "/early-access",
+  investors: "/investors",
   privacy: "/privacy",
 } as const;
 
-/* The top bar: five pages in the middle, early access on the right. */
+/* The top bar: six pages in the middle (Investors added 2026-11-29), early access on the right. */
 export const mainNav = [
   { href: routes.platform, label: "Platform" },
   { href: routes.howItWorks, label: "How It Works" },
   { href: routes.workforce, label: "AI Workforce" },
   { href: routes.vision, label: "Vision" },
   { href: routes.about, label: "About" },
+  { href: routes.investors, label: "Investors" },
 ];
 
 /* Pages listed in sitemap.xml (paths on solofactory.ai). */
@@ -36,5 +38,6 @@ export const sitemapPaths = [
   routes.vision,
   routes.about,
   routes.earlyAccess,
+  routes.investors,
   routes.privacy,
 ];
