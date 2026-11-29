@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/inter";
 import "../styles/global.css";
+import { socials } from "../data/socials";
 
 interface Props {
   title: string;
@@ -47,8 +48,12 @@ const ogImage = new URL("/og.png", Astro.site);
       "@type": "Organization",
       name: "SoloFactory AI",
       url: Astro.site?.toString(),
+      logo: new URL("/brand/icon-512.png", Astro.site).toString(),
       description,
-      slogan: "One entrepreneur. One connected Brain. An entire AI workforce.",
+      slogan: "Build Your Business. Not Your Team.",
+      email: "support@solofactory.ai",
+      founder: { "@type": "Person", name: "Rajesh Dayalan" },
+      sameAs: socials.filter((s) => s.href).map((s) => s.href),
     })} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>

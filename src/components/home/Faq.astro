@@ -1,0 +1,85 @@
+---
+/* Questions founders ask (src/data/faq.ts), as open-and-close answers, plus the same questions
+   as FAQPage data for search engines and AI tools. */
+import { faq } from "../../data/faq";
+
+const data = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container container--narrow">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Questions</p>
+      <h2 class="h2" id="faq-title">What founders ask us</h2>
+    </div>
+    <div class="faq__list" data-reveal>
+      {faq.map((f, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary class="faq__q">{f.q}</summary>
+          <p class="faq__a">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+</section>
+
+<style>
+  .faq__list {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q::after {
+    content: "+";
+    flex: none;
+    color: var(--text-secondary);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .faq__item[open] .faq__q::after {
+    content: "−";
+  }
+
+  .faq__q:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+  }
+
+  .faq__a {
+    max-width: 65ch;
+    padding-bottom: 22px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+</style>
