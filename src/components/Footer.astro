@@ -4,6 +4,7 @@
    or social links until those pages and accounts exist (brief: footer). */
 import AskAi from "./AskAi.astro";
 import Logo from "./Logo.astro";
+import Socials from "./Socials.astro";
 import { routes } from "../config/site";
 
 const year = new Date().getFullYear();
@@ -39,6 +40,7 @@ const groups = [
           and an AI workforce.
         </p>
         <AskAi />
+        <div class="footer__socials"><Socials /></div>
       </div>
       {groups.map((g) => (
         <nav class="footer__group" aria-label={g.title}>
@@ -131,6 +133,14 @@ const groups = [
     border-top: 1px solid var(--border);
     color: var(--text-tertiary);
     font-size: 13px;
+  }
+
+  .footer__socials {
+    margin: 20px 0 0 -10px;
+  }
+
+  .footer__socials:empty {
+    display: none;
   }
 
   .footer__giant {
