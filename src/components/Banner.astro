@@ -1,0 +1,90 @@
+---
+/* The announcement strip above the top bar (the founder's choice, 2026-11-29, in the style of
+   "He raised Rs 30 lakh selling cars and bikes to fund his startup"). The founder confirmed the
+   figure: $20K from selling his gold, put into SoloFactory AI. "Raised ... by selling my gold"
+   says it is the founder's own money, not investment. It scrolls away; the top bar stays. */
+import Icon from "./Icon.astro";
+import { routes } from "../config/site";
+---
+
+<div class="banner">
+  <div class="container banner__inner">
+    <p class="banner__text">
+      <strong>"I raised $20K by selling my gold to fund SoloFactory AI."</strong>
+      <span class="banner__who">Rajesh Dayalan, founder</span>
+    </p>
+    <a class="banner__link" href={routes.about} data-track="banner_story">Read my story <Icon name="arrow-right" /></a>
+  </div>
+</div>
+
+<style>
+  .banner {
+    border-bottom: 1px solid #262626;
+    background: var(--topbar);
+    color: var(--topbar-text);
+  }
+
+  .banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .banner__text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 10px;
+  }
+
+  .banner__text strong {
+    font-weight: 600;
+  }
+
+  .banner__who {
+    color: #a3a3a3;
+  }
+
+  .banner__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--topbar-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .banner__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .banner__link:focus-visible {
+    outline: 2px solid var(--topbar-text);
+    outline-offset: 3px;
+  }
+
+  .banner__link :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .banner__inner {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      font-size: 13px;
+    }
+
+    /* The quote already says "my gold"; the link leads to the founder's story. */
+    .banner__who {
+      display: none;
+    }
+  }
+</style>
