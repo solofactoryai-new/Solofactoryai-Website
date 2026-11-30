@@ -1,0 +1,542 @@
+/* Shared layout for the guides (/guides and the pages under it). Loaded only by those pages,
+   through GuideHero.astro. Colours, type and corners come from global.css. Written as plain
+   classes, not scoped styles, because part of a guide's text arrives as HTML from
+   src/data/guides and scoped styles would not reach it. */
+
+/* --- The page: "On this page" beside the article ------------------------- */
+
+.guide {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+.guide__grid {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.guide__toc {
+  position: sticky;
+  top: calc(var(--topbar-height) + 32px);
+  max-height: calc(100vh - var(--topbar-height) - 64px);
+  overflow-y: auto;
+}
+
+.guide__toc-title {
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.guide__toc ol {
+  display: grid;
+  gap: 2px;
+  border-left: 1px solid var(--border);
+}
+
+.guide__toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 6px 0 6px 16px;
+  border-left: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.guide__toc a:hover {
+  border-left-color: var(--text);
+  color: var(--text);
+}
+
+.guide__body {
+  max-width: 760px;
+}
+
+/* --- The opening: the rest of the short answer, then the key points ------ */
+
+.g-prose {
+  display: grid;
+  gap: 18px;
+  color: var(--text-secondary);
+  font-size: clamp(17px, 1.4vw, 18px);
+  line-height: 1.7;
+}
+
+.g-prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.g-prose a,
+.g-key a,
+.g-product a:not(.button):not(.text-link),
+.g-sources a {
+  color: var(--text);
+  text-underline-offset: 4px;
+}
+
+.g-key {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: clamp(16px, 1.3vw, 17px);
+}
+
+/* The key points are the first thing in the article when the short answer is one paragraph. */
+.g-key:first-child {
+  margin-top: 0;
+}
+
+.g-key__title {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* --- Sections ------------------------------------------------------------ */
+
+.g-section {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--border);
+}
+
+.g-h2 {
+  margin-bottom: 24px;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 650;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+.g-h3 {
+  margin-top: 14px;
+  color: var(--text);
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* Short points with a dash, as on the Platform and comparison pages. */
+.g-list {
+  display: grid;
+  gap: 10px;
+}
+
+.g-list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.g-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  background: var(--text);
+}
+
+.g-list--ordered {
+  counter-reset: g-item;
+}
+
+.g-list--ordered li {
+  padding-left: 30px;
+  counter-increment: g-item;
+}
+
+.g-list--ordered li::before {
+  content: counter(g-item) ".";
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Numbered steps, each with a title. */
+.g-steps {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--border);
+  counter-reset: g-step;
+}
+
+.g-steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 20px clamp(18px, 2.4vw, 24px);
+  background: var(--bg);
+  counter-increment: g-step;
+}
+
+.g-steps li::before {
+  content: counter(g-step, decimal-leading-zero);
+  grid-row: span 2;
+  padding-top: 3px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.g-steps__title {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.g-steps__text {
+  grid-column: 2;
+  font-size: 16px;
+}
+
+/* Something to copy: a message, a script or a checklist. */
+.g-template {
+  margin: 6px 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.g-template__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.g-template__label {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The copy button needs scripts, so it shows only once they run. */
+.g-template__copy {
+  display: none;
+  flex: none;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.js .g-template__copy {
+  display: inline-flex;
+  align-items: center;
+}
+
+.g-template__copy:hover {
+  border-color: var(--text);
+}
+
+.g-template__subject {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.g-template__subject span {
+  margin-right: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.g-template__body {
+  padding: 18px 20px 20px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.g-template__note {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Tables scroll sideways on a narrow screen instead of squeezing. */
+.g-table-wrap {
+  margin: 6px 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.g-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.g-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.g-table th,
+.g-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.g-table thead th {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.g-table tbody th {
+  min-width: 8.5em;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.g-table tbody tr:last-child th,
+.g-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* A boxed note: a caution, an example or a rule of thumb. */
+.g-note {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  font-size: 16px;
+}
+
+.g-note__title {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* --- Where SoloFactory AI helps: a black edge, as on the comparison pages --- */
+
+.g-product {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(48px, 6vw, 72px);
+  padding: clamp(24px, 3.4vw, 40px);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.g-product__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.g-product .g-h2 {
+  margin-bottom: 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.g-product strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.g-product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 6px;
+}
+
+/* --- Sources, and how the guide was written ------------------------------ */
+
+.g-sources__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+/* A guide with no outside sources has only the note on how it was written. */
+.g-sources__grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.g-sources__method {
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+.g-sources__list {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.g-sources__list li {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.g-sources__list a {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.g-sources__list a:hover {
+  color: var(--text);
+}
+
+/* --- Cards that link to guides (the guides page and "read next") --------- */
+
+.g-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.g-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    transform 0.2s var(--ease);
+}
+
+.g-card:hover {
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+
+.g-card__topic {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.g-card__name {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.g-card__text {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.g-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.g-card__go svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s var(--ease);
+}
+
+.g-card:hover .g-card__go svg {
+  transform: translateX(2px);
+}
+
+@media (max-width: 960px) {
+  .guide__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* On a narrow screen "On this page" becomes a box above the article. */
+  .guide__toc {
+    position: static;
+    max-height: none;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .g-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .g-sources__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .g-cards {
+    grid-template-columns: 1fr;
+  }
+}

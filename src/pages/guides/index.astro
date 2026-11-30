@@ -1,0 +1,128 @@
+---
+/* /guides: the guides, grouped by the question a founder arrives with. Each guide answers one
+   question people search for (the keyword research of 2026-11-30), teaches the whole method and
+   says, honestly, where SoloFactory AI helps. Their words are in src/data/guides. */
+import Page from "../../layouts/Page.astro";
+import CtaBand from "../../components/ui/CtaBand.astro";
+import GuideCards from "../../components/guides/GuideCards.astro";
+import GuideHero from "../../components/guides/GuideHero.astro";
+import GuideSchema from "../../components/guides/GuideSchema.astro";
+import { compareRoutes, routes } from "../../config/site";
+import { guideHref, guides, guidesPublished, guidesUpdated, topics } from "../../data/guides";
+
+const title = "Founder Guides: First Customers, Interviews and Validation";
+const description =
+  "Guides for solo founders who have built a product and need customers: first customers, customer interviews and validating demand, with scripts and templates.";
+const h1 = "Guides for founders who built it and now need customers";
+const crumbs = [{ label: "Guides" }];
+const groups = topics.map((t) => ({ ...t, guides: guides.filter((g) => g.topic === t.topic) })).filter((t) => t.guides.length);
+---
+
+<Page title={title} description={description} pageSchema={false}>
+  <GuideHero
+    crumbs={crumbs}
+    eyebrow="Guides"
+    title="Guides for founders who built it"
+    soft="and now need customers."
+    lead="With AI tools, anyone can build a product in a weekend. Finding the people who will pay for it is still the hard part. Each guide here answers one question founders ask at that point, with steps you can follow today, and scripts or templates where they help, with or without SoloFactory AI."
+  >
+    <nav class="topic-jump" aria-label="Topics">
+      {groups.map((t) => <a href={`#${t.id}`}>{t.title}</a>)}
+    </nav>
+  </GuideHero>
+
+  {groups.map((t, i) => (
+    <section class:list={["section", { "section--alt": i % 2 === 1 }]} id={t.id} aria-labelledby={`${t.id}-title`}>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">{t.topic}</p>
+          <h2 class="h2" id={`${t.id}-title`}>{t.title}</h2>
+          <p class="lead">{t.text}</p>
+        </div>
+        <GuideCards guides={t.guides} track="guides_hub_card" />
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--line" aria-labelledby="how-title">
+    <div class="container about">
+      <div data-reveal>
+        <p class="eyebrow">About these guides</p>
+        <h2 class="h2" id="how-title">How these guides are written</h2>
+      </div>
+      <div class="prose" data-reveal>
+        <p>
+          Each guide starts with the answer, then shows the method in full, so you can do it with a
+          notebook and an email account. A statistic or a research finding
+          appears only where we can name its source. Other numbers, such as how many people to list,
+          are our suggested starting points.
+        </p>
+        <p>
+          We make <a href={routes.platform}>SoloFactory AI</a>, an AI business team for solo
+          founders. Every guide has one clearly marked part that says what the product does for
+          that job today, and what it does not do. If you are choosing between AI platforms, the
+          <a href={compareRoutes.hub}>comparison pages</a> set them side by side, with sources.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    track="cta_guides"
+    eyebrow="You built it. Now get paid."
+    title="Find out who will pay for what you built."
+    lead="SoloFactory AI researches who needs your product, drafts your first messages, pulls out what customers said and shows whether they are committing. You approve every step. In early access now."
+    secondary={{ href: routes.howItWorks, label: "See how it works" }}
+  />
+  <GuideSchema
+    kind="CollectionPage"
+    title={title}
+    headline={h1}
+    description={description}
+    crumbs={crumbs}
+    published={guidesPublished}
+    updated={guidesUpdated}
+    items={guides.map((g) => ({ name: g.h1, href: guideHref(g.slug) }))}
+  />
+</Page>
+
+<style>
+  .topic-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 36px;
+  }
+
+  .topic-jump a {
+    padding: 8px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .topic-jump a:hover {
+    border-color: var(--text);
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .about .prose a {
+    color: var(--text);
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 800px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

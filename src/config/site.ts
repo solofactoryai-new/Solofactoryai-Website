@@ -1,5 +1,5 @@
 /* The site's pages, in one place, so every link and the sitemap agree (the rebuild brief,
-   part 2). Insights is not listed: it appears only once a real article exists.
+   part 2). The articles the brief called Insights are the guides, under /guides.
 
    HOME is "/" on solofactory.ai. The S3 test link has no page at "/", so its build sets
    PUBLIC_HOME_PATH=index.html (scripts/publish-aws.sh preview). It is given without the leading
@@ -18,6 +18,7 @@ export const routes = {
   investors: "/investors",
   privacy: "/privacy",
   compare: "/compare",
+  guides: "/guides",
 } as const;
 
 /* The comparison pages (2026-11-30), under /compare. Their facts live in src/data/compare.ts. */
@@ -36,6 +37,9 @@ export const app = {
   signIn: `${APP_URL}/accounts/login/`,
   start: `${APP_URL}/accounts/register/`,
 } as const;
+
+/* The guides (2026-11-30) are under /guides. Each guide's address comes from its slug
+   (src/data/guides), and the sitemap adds them itself (src/pages/sitemap.xml.ts). */
 
 /* The top bar: six pages in the middle (Investors added 2026-11-29), early access on the right. */
 export const mainNav = [

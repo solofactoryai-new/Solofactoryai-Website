@@ -21,7 +21,7 @@ npm run preview    # serves dist/ to check the production build
 
 | Path | What it is |
 |---|---|
-| `src/pages/` | The pages: `index` (home), `platform`, `how-it-works`, `ai-workforce`, `vision`, `about`, `early-access`, `privacy` (a draft until approved), and `sitemap.xml` |
+| `src/pages/` | The pages: `index` (home), `platform`, `how-it-works`, `ai-workforce`, `vision`, `about`, `early-access`, `investors`, `privacy`, `compare/` (the comparison pages), `guides/` (the guides) and `sitemap.xml` |
 | `src/components/home/` | The homepage sections, in the order of the rebuild brief (2026-11-22) |
 | `src/components/` | `Nav`, `Footer`, `Logo`, `Icon`, `EarlyAccessForm`, and `ui/` (`PageHero`, `CtaBand`) |
 | `src/data/` | What exists today and what is planned: `workers.ts` (the AI Workers) and `journey.ts` (the eight stages). Check the live product before marking anything Early Access |
@@ -212,6 +212,40 @@ Rules for these pages:
   and `lastChecked` in `src/data/compare.ts` together. The date shows on every page and in the
   sitemap. Do not change the date without re-checking.
 
+## Guides
+
+`/guides` and the twelve pages under it (added 2026-11-30) each answer one question founders
+search for: first customers, customer interviews, validation and tools. The questions come from
+the keyword research of 2026-11-30.
+
+| Path | What it is |
+|---|---|
+| `src/data/guides/` | **One file for each guide**, the list and order (`index.ts`) and the shape and rules of a guide (`types.ts`) |
+| `src/pages/guides/index.astro` | The guides page, `/guides`, grouped by topic |
+| `src/pages/guides/[slug].astro` | One template for every guide: the short answer, key points, sections, where SoloFactory AI helps, questions, sources, related guides |
+| `src/components/guides/` | The hero with breadcrumbs, the content blocks (lists, steps, tables, templates with a Copy button), the cards and the structured data |
+| `src/styles/guides.css` | Layout shared by these pages only |
+
+To add a guide: copy an existing file in `src/data/guides/`, change its words, add it to `guides`
+in `index.ts`, and add a line to `public/llms.txt`. The page, its card and its sitemap entry are
+made from that.
+
+Rules for these pages:
+
+- Answer first. The first paragraph of `answer` is what a search engine or an AI tool will quote.
+- Teach the whole method. A reader must be able to do it without SoloFactory AI.
+- **No invented numbers.** A statistic or research finding needs a source listed in
+  `sources`; where no honest figure exists, the guide says so. Our own starting points (how many
+  people to list, how long to run a test) are worded as suggestions. Examples (messages, conversations, pass lines) are labelled as
+  examples.
+- The part "Where SoloFactory AI helps" says only what is in early access today, in the same words
+  as `src/data/compare.ts` and `src/data/pageFaqs.ts`. No price, no promise of customers or revenue.
+- A statement about a book, a study or another product comes from its own source, read on the
+  date shown. The tools guide (`ai-tools-for-solo-founders.ts`) gives no prices and is not a
+  ranking; re-read each tool's site before changing its `checked` date.
+- Change a guide's `updated` date only when its content changed. It shows on the page, in the
+  structured data and in the sitemap.
+
 ## Search and AI visibility (SEO, AEO, GEO)
 
 What is in place (2026-11-30), and where:
@@ -229,8 +263,8 @@ What is in place (2026-11-30), and where:
 - **`public/llms.txt`:** a plain summary for AI tools. Google ignores it; keep it true and short.
 - **`public/robots.txt`:** every crawler is allowed, AI search crawlers included (OAI-SearchBot,
   Claude-SearchBot, PerplexityBot). Blocking AI training crawlers is a separate choice, not made.
-- **Sitemap:** `src/pages/sitemap.xml.ts`. Only the comparison pages carry a date (`lastmod`),
-  because only they have a true "last checked" date.
+- **Sitemap:** `src/pages/sitemap.xml.ts`. Only the comparison pages and the guides carry a date
+  (`lastmod`), because only they have a true one: "last checked" and "last updated".
 - **IndexNow:** after publishing, `bash scripts/indexnow.sh` tells Bing and other IndexNow search
   engines (not Google) to fetch the pages again. Its key file is in `public/`.
 

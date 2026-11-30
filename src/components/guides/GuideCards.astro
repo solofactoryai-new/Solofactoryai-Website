@@ -1,0 +1,28 @@
+---
+/* Guides, as cards that link to them. The guides page shows each topic's guides; a guide ends
+   with the ones to read next. */
+import Icon from "../Icon.astro";
+import { guideHref } from "../../data/guides";
+import { readMinutes, type Guide } from "../../data/guides/types";
+
+interface Props {
+  guides: Guide[];
+  /* Show each guide's topic above its name (used where guides of several topics sit together). */
+  topic?: boolean;
+  track?: string;
+}
+const { guides, topic = false, track = "guide_card" } = Astro.props;
+---
+
+<ul class="g-cards">
+  {guides.map((g) => (
+    <li data-reveal>
+      <a class="g-card" href={guideHref(g.slug)} data-track={track}>
+        {topic && <span class="g-card__topic">{g.topic}</span>}
+        <span class="g-card__name">{g.h1}</span>
+        <span class="g-card__text">{g.card}</span>
+        <span class="g-card__go">Read the guide<span class="visually-hidden">: {g.h1}</span> · {readMinutes(g)} min <Icon name="arrow-right" /></span>
+      </a>
+    </li>
+  ))}
+</ul>

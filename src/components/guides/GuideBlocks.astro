@@ -1,0 +1,96 @@
+---
+/* Turns a guide section's blocks (src/data/guides/types.ts) into the page: paragraphs, lists,
+   numbered steps, things to copy, tables and notes. Text marked "html" in the data may carry
+   links and emphasis; it is written by us, in this repository, never taken from a visitor. */
+import type { Block } from "../../data/guides/types";
+
+interface Props {
+  blocks: Block[];
+}
+const { blocks } = Astro.props;
+
+/* What the Copy button puts on the clipboard: the subject line, then the message. */
+const copyText = (b: Extract<Block, { type: "template" }>) => (b.subject ? `Subject: ${b.subject}\n\n${b.body}` : b.body);
+---
+
+<div class="g-prose">
+  {blocks.map((b) => {
+    if (b.type === "p") return <p set:html={b.html} />;
+    if (b.type === "h3") return <h3 class="g-h3">{b.text}</h3>;
+    if (b.type === "list") {
+      return b.ordered ? (
+        <ol class="g-list g-list--ordered">{b.items.map((i) => <li set:html={i} />)}</ol>
+      ) : (
+        <ul class="g-list">{b.items.map((i) => <li set:html={i} />)}</ul>
+      );
+    }
+    if (b.type === "steps") {
+      return (
+        <ol class="g-steps">
+          {b.items.map((i) => (
+            <li>
+              <span class="g-steps__title">{i.title}</span>
+              <span class="g-steps__text" set:html={i.html} />
+            </li>
+          ))}
+        </ol>
+      );
+    }
+    if (b.type === "template") {
+      return (
+        <figure class="g-template">
+          <figcaption class="g-template__head">
+            <span class="g-template__label">{b.label}</span>
+            <button class="g-template__copy" type="button" data-copy={copyText(b)} data-track="guide_copy_template">Copy</button>
+          </figcaption>
+          {b.subject && <p class="g-template__subject"><span>Subject</span>{b.subject}</p>}
+          <div class="g-template__body">{b.body}</div>
+          {b.note && <p class="g-template__note">{b.note}</p>}
+        </figure>
+      );
+    }
+    if (b.type === "table") {
+      return (
+        <div class="g-table-wrap" tabindex="0" role="region" aria-label={b.caption}>
+          <table class="g-table">
+            <caption>{b.caption}</caption>
+            <thead>
+              <tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r) => (
+                <tr>
+                  {r.map((c, i) => (i === 0 ? <th scope="row" set:html={c} /> : <td set:html={c} />))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+    return (
+      <div class="g-note">
+        <p class="g-note__title">{b.title}</p>
+        <p set:html={b.html} />
+      </div>
+    );
+  })}
+</div>
+
+<script>
+  // The Copy button on each template. If the browser will not copy, the template's text is
+  // selected instead, so the reader can copy it with the keyboard.
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = "Copied";
+      } catch {
+        const body = button.closest(".g-template")?.querySelector(".g-template__body");
+        if (body) window.getSelection()?.selectAllChildren(body);
+        button.textContent = "Selected: now copy";
+      }
+      window.setTimeout(() => (button.textContent = "Copy"), 2500);
+    });
+  });
+</script>

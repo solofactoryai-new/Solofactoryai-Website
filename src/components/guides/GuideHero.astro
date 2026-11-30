@@ -1,0 +1,143 @@
+---
+/* The opening of the guides page and of every guide: the breadcrumb trail, a small label, the
+   question as the headline, the short answer straight under it, and who wrote the page and
+   when. The same trail is given to search engines by GuideSchema.astro. */
+import "../../styles/guides.css";
+import { HOME } from "../../config/site";
+import { dateLabel } from "../../data/guides/types";
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+  eyebrow: string;
+  title: string;
+  soft?: string;
+  lead: string;
+  /* A guide gives its dates and reading time; the guides page gives none. */
+  updated?: string;
+  minutes?: number;
+  hasSources?: boolean;
+}
+const { crumbs, eyebrow, title, soft, lead, updated, minutes, hasSources = false } = Astro.props;
+---
+
+<section class="ghero" aria-labelledby="page-title">
+  <div class="container">
+    <nav class="ghero__crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={HOME}>Home</a></li>
+        {crumbs.map((c) => (
+          <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="ghero__title" id="page-title">
+      {title}{soft && <> <span class="soft">{soft}</span></>}
+    </h1>
+    <p class="lead ghero__lead">{lead}</p>
+    {updated && (
+      <ul class="ghero__meta">
+        <li>Last updated <time datetime={updated}>{dateLabel(updated)}</time></li>
+        <li>Written by the SoloFactory AI team</li>
+        {minutes && <li>{minutes} minute read</li>}
+        {hasSources && <li><a href="#sources">Sources</a></li>}
+      </ul>
+    )}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ghero {
+    padding: clamp(32px, 4vw, 48px) 0 clamp(48px, 6vw, 80px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ghero__crumbs {
+    margin-bottom: clamp(32px, 5vw, 64px);
+  }
+
+  .ghero__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .ghero__crumbs li + li::before {
+    content: "/";
+    margin-right: 8px;
+    color: var(--border-strong);
+  }
+
+  .ghero__crumbs a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .ghero__crumbs a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ghero__crumbs [aria-current="page"] {
+    color: var(--text);
+  }
+
+  .ghero__title {
+    max-width: 24ch;
+    font-size: clamp(34px, 4.8vw, 62px);
+    font-weight: 650;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  .ghero__lead {
+    max-width: 70ch;
+    margin-top: 28px;
+    color: var(--text);
+  }
+
+  .ghero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 28px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .ghero__meta li + li::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin-right: 20px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    vertical-align: middle;
+  }
+
+  .ghero__meta a {
+    color: var(--text-secondary);
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 720px) {
+    .ghero__meta {
+      display: grid;
+      gap: 4px;
+    }
+
+    .ghero__meta li + li::before {
+      display: none;
+    }
+  }
+</style>

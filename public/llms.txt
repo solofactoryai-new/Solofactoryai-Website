@@ -48,6 +48,24 @@ Rajesh Dayalan. He bootstrapped MindPLM, a startup that built an inventory produ
 - [Polsia alternatives](https://solofactory.ai/compare/polsia-alternatives): four alternatives for solo founders, and when Polsia is the right choice
 - [Privacy](https://solofactory.ai/privacy)
 
+## Guides
+
+Practical guides for founders who have built a product and need customers. Each starts with the answer, teaches the method in full and says where SoloFactory AI helps today. Statistics and research findings appear only with a named source.
+
+- [All guides](https://solofactory.ai/guides)
+- [I built an app and nobody uses it. What now?](https://solofactory.ai/guides/built-an-app-nobody-uses-it): why it happens and a plan for the next two weeks
+- [Your vibe-coded app has no users](https://solofactory.ai/guides/vibe-coded-app-no-users): what to do after you vibe code an MVP and nobody comes
+- [How to get your first paying customers](https://solofactory.ai/guides/first-paying-customers): the first ten by hand, and how to ask for money
+- [How to get customers with no audience](https://solofactory.ai/guides/customers-with-no-audience): five places to find customers without followers or adverts
+- [How to find early adopters and beta users](https://solofactory.ai/guides/find-early-adopters-and-beta-users): the signs to look for, and how to run a small beta
+- [Cold email templates for customer interviews](https://solofactory.ai/guides/customer-interview-request-email-templates): eight messages to copy
+- [Customer discovery interviews](https://solofactory.ai/guides/customer-discovery-interviews): a 20-minute interview template and a notes template
+- [Customer interview questions for startups](https://solofactory.ai/guides/customer-interview-questions): 36 questions and the ones to avoid
+- [Mom Test questions](https://solofactory.ai/guides/mom-test-questions): the three rules, 20 questions that pass and eight that fail
+- [How many customer interviews are enough?](https://solofactory.ai/guides/how-many-customer-interviews): a working rule and what three studies found
+- [The validation sprint](https://solofactory.ai/guides/validation-sprint): test a startup idea in 21 days against a pass line set in advance
+- [AI tools for solo founders](https://solofactory.ai/guides/ai-tools-for-solo-founders): a stack by job, described from each tool's own website
+
 ## Elsewhere
 
 - [LinkedIn](https://www.linkedin.com/company/solofactory-ai)

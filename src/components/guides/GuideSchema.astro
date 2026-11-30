@@ -1,0 +1,76 @@
+---
+/* Structured data for the guides, as one JSON-LD graph: the page, its breadcrumb trail, and
+   either the article (a guide) or the list of guides (the guides page). Only what the page
+   shows. No FAQPage, HowTo, rating or review: Google shows no rich result for them here, and
+   the questions are already plain text on the page. The company, the website and the founder
+   are in Base.astro; this refers to them by their @id (src/data/schema.ts). */
+import { ids, pageNodes, type Crumb } from "../../data/schema";
+
+interface Props {
+  kind: "CollectionPage" | "Article";
+  title: string;
+  headline: string;
+  description: string;
+  crumbs: Crumb[];
+  published: string;
+  updated: string;
+  /* A guide: its topic and length. */
+  section?: string;
+  words?: number;
+  /* The guides page: the guides it lists, in order. */
+  items?: { name: string; href: string }[];
+}
+const { kind, title, headline, description, crumbs, published, updated, section, words, items = [] } = Astro.props;
+
+const site = Astro.site ?? new URL("https://solofactory.ai");
+const id = ids(site);
+const url = id.abs(Astro.url.pathname);
+const org = { "@id": id.organization };
+
+const graph: Record<string, unknown>[] = [
+  ...pageNodes(site, Astro.url.pathname, {
+    type: kind === "CollectionPage" ? "CollectionPage" : "WebPage",
+    name: title,
+    description,
+    crumbs,
+    extra: {
+      datePublished: published,
+      dateModified: updated,
+      ...(kind === "CollectionPage" ? { mainEntity: { "@id": `${url}#guides` } } : {}),
+    },
+  }),
+];
+
+if (kind === "Article") {
+  graph.push({
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    image: id.abs("/og.png"),
+    datePublished: published,
+    dateModified: updated,
+    author: org,
+    publisher: org,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    inLanguage: "en-GB",
+    ...(section ? { articleSection: section } : {}),
+    ...(words ? { wordCount: words } : {}),
+  });
+} else {
+  graph.push({
+    "@type": "ItemList",
+    "@id": `${url}#guides`,
+    name: headline,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: id.abs(item.href),
+    })),
+  });
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
