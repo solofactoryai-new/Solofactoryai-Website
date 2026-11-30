@@ -18,10 +18,10 @@ import { routes } from "../config/site";
 </div>
 
 <style>
+  /* The one black band on the page: a thin strip above the white top bar. */
   .banner {
-    border-bottom: 1px solid #262626;
-    background: var(--topbar);
-    color: var(--topbar-text);
+    background: var(--strip);
+    color: var(--strip-text);
   }
 
   .banner__inner {
@@ -30,9 +30,9 @@ import { routes } from "../config/site";
     align-items: center;
     justify-content: center;
     gap: 4px 16px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    font-size: 14px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 13px;
     text-align: center;
   }
 
@@ -48,14 +48,14 @@ import { routes } from "../config/site";
   }
 
   .banner__who {
-    color: #a3a3a3;
+    color: var(--strip-muted);
   }
 
   .banner__link {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: var(--topbar-text);
+    color: var(--strip-text);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -66,7 +66,7 @@ import { routes } from "../config/site";
   }
 
   .banner__link:focus-visible {
-    outline: 2px solid var(--topbar-text);
+    outline: 2px solid var(--strip-text);
     outline-offset: 3px;
   }
 
@@ -77,8 +77,8 @@ import { routes } from "../config/site";
 
   @media (max-width: 720px) {
     .banner__inner {
-      padding-top: 8px;
-      padding-bottom: 8px;
+      padding-top: 7px;
+      padding-bottom: 7px;
       font-size: 13px;
     }
 

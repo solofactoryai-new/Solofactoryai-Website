@@ -43,8 +43,9 @@ The website looks like the SoloFactory AI product (PRD 2.10); the founder kept t
 over a dark design on 2026-11-22. `global.css` uses the
 product's tokens: white and light grey (`#F1F1F1`) backgrounds, `#171717` text, `#636363`
 secondary text, `#E5E5E5` borders, black (`#080808`) buttons, 6/8/12 px corners, and Inter.
-The only black area is the top bar. Sections alternate white and light grey, as the product's
-pages do.
+The only black band is the thin announcement strip at the very top. The top bar under it is white
+(since 2026-11-30; it was black before, as in the product), with one black button. Sections
+alternate white and light grey, as the product's pages do.
 
 The logo is the V4 "Architectural" five-blade mark from the founder's logo deck ("SoloFactory AI:
 Final Logo Refinement"), chosen for the website on 2026-11-20. The deck notes that no trademark
