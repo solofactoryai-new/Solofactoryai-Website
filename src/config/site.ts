@@ -17,6 +17,16 @@ export const routes = {
   earlyAccess: "/early-access",
   investors: "/investors",
   privacy: "/privacy",
+  compare: "/compare",
+} as const;
+
+/* The comparison pages (2026-11-30), under /compare. Their facts live in src/data/compare.ts. */
+export const compareRoutes = {
+  hub: routes.compare,
+  polsia: "/compare/solofactory-vs-polsia",
+  cofounder: "/compare/solofactory-vs-cofounder",
+  marblism: "/compare/solofactory-vs-marblism",
+  polsiaAlternatives: "/compare/polsia-alternatives",
 } as const;
 
 /* The top bar: six pages in the middle (Investors added 2026-11-29), early access on the right. */
@@ -40,4 +50,5 @@ export const sitemapPaths = [
   routes.earlyAccess,
   routes.investors,
   routes.privacy,
+  ...Object.values(compareRoutes),
 ];

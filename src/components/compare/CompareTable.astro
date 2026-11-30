@@ -1,0 +1,183 @@
+---
+/* A comparison table. On wide screens it is an ordinary table; on phones each row becomes a
+   card and every value carries its column's name, so nothing scrolls sideways. The roles keep
+   it a table for screen readers when the layout changes. A row's name can link to the product's
+   own website. */
+interface Row {
+  label: string;
+  href?: string;
+  note?: string;
+  cells: string[];
+}
+
+interface Props {
+  caption: string;
+  corner: string;
+  columns: string[];
+  rows: Row[];
+  /* Marks one column (by its position, from 0) as SoloFactory's, so it reads as ours. */
+  ours?: number;
+}
+const { caption, corner, columns, rows, ours } = Astro.props;
+---
+
+<div class="ctable-wrap" data-reveal>
+  <table class="ctable" role="table">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{corner}</th>
+        {columns.map((c, i) => (
+          <th scope="col" role="columnheader" class:list={{ "is-ours": i === ours }}>{c}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map((r) => (
+        <tr role="row">
+          <th scope="row" role="rowheader">
+            {r.href ? (
+              <a href={r.href} target="_blank" rel="noopener">{r.label}<span class="visually-hidden"> (official website, opens in a new tab)</span></a>
+            ) : (
+              r.label
+            )}
+            {r.note && <span class="ctable__note">{r.note}</span>}
+          </th>
+          {r.cells.map((cell, i) => (
+            <td role="cell" data-label={columns[i]} class:list={{ "is-ours": i === ours }}>{cell}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .ctable-wrap {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+
+  .ctable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .ctable th,
+  .ctable td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ctable thead th {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ctable thead th.is-ours {
+    color: var(--text);
+  }
+
+  .ctable tbody tr:last-child th,
+  .ctable tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ctable tbody th {
+    width: 22%;
+    font-weight: 600;
+  }
+
+  .ctable tbody th a {
+    text-underline-offset: 4px;
+  }
+
+  .ctable__note {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ctable td {
+    color: var(--text-secondary);
+  }
+
+  .ctable td.is-ours {
+    background: var(--bg-secondary);
+    color: var(--text);
+  }
+
+  @media (max-width: 760px) {
+    .ctable thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .ctable,
+    .ctable tbody,
+    .ctable tr,
+    .ctable th,
+    .ctable td {
+      display: block;
+      width: auto;
+    }
+
+    .ctable tbody tr {
+      padding: 20px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ctable tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .ctable tbody th,
+    .ctable td {
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    .ctable tbody th {
+      width: auto;
+      margin-bottom: 14px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .ctable td {
+      margin-top: 12px;
+    }
+
+    .ctable td.is-ours {
+      margin-right: -10px;
+      margin-left: -10px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+    }
+
+    .ctable td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+</style>

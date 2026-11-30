@@ -1,0 +1,184 @@
+/* Shared layout for the comparison pages (/compare and the pages under it). Loaded only by
+   those pages, through CompareHero.astro. Colours, type and corners come from global.css. */
+
+.cmp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cmp-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cmp-four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cmp-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  height: 100%;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+/* SoloFactory's own card: a black edge, so a reader always knows which product is ours. */
+.cmp-card--ours {
+  border-color: var(--text);
+}
+
+.cmp-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.cmp-card__name {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cmp-card__lead {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.cmp-card p,
+.cmp-card li {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.cmp-card p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cmp-card a:not(.button):not(.text-link) {
+  text-underline-offset: 4px;
+}
+
+.cmp-card .text-link {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+/* Short dashed points, as on the Platform page. */
+.cmp-points {
+  display: grid;
+  gap: 10px;
+}
+
+.cmp-points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.cmp-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  background: var(--text);
+}
+
+/* A small heading inside a section. */
+.cmp-sub {
+  margin-bottom: 20px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.cmp-block + .cmp-block {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* Label and value pairs inside a card. */
+.cmp-facts {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.cmp-facts dt {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cmp-facts dd {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* The line that says a section is opinion, not fact. */
+.cmp-opinion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.cmp-prose {
+  max-width: 68ch;
+}
+
+.cmp-prose a {
+  text-underline-offset: 4px;
+}
+
+.cmp-note {
+  margin-top: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.cmp-note a {
+  color: var(--text-secondary);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .cmp-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmp-three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .cmp-two,
+  .cmp-four {
+    grid-template-columns: 1fr;
+  }
+}

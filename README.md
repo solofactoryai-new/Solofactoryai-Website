@@ -183,3 +183,63 @@ The page keeps to these, and changes should too:
   **In development**. The credits, founder support and marketplace are not presented as available.
 - No promise of investment, funding, an acquisition or an exit.
 - Illustrations are concepts, not product screenshots, and say so.
+
+## Comparison pages
+
+`/compare` and the four pages under it compare SoloFactory AI with Polsia, Cofounder, NanoCorp and
+Marblism (added 2026-11-30).
+
+| Path | What it is |
+|---|---|
+| `src/data/compare.ts` | **Every fact about each product, with its source and the date it was checked.** The five pages read from here, so they cannot disagree |
+| `src/data/comparePages.ts` | Each page's own words: titles, the short answer, our analysis, "when to choose" and the questions |
+| `src/pages/compare/index.astro` | The hub, `/compare` |
+| `src/pages/compare/[slug].astro` | One template for the three one-to-one pages (`solofactory-vs-polsia`, `-cofounder`, `-marblism`) |
+| `src/pages/compare/polsia-alternatives.astro` | Polsia alternatives |
+| `src/components/compare/` | The hero with breadcrumbs, the table (cards on phones), sources, links between the pages, structured data |
+| `src/styles/compare.css` | Layout shared by these pages only |
+
+Rules for these pages:
+
+- A fact about another product comes from that company's own public website. Say it in our own
+  words, list the page in `sources`, and never copy their marketing text.
+- What cannot be found stated publicly is written "Not publicly confirmed". It does not mean the
+  product lacks the feature.
+- Opinion (who a product suits, strengths, when to choose it) is labelled "Our analysis". Never
+  say SoloFactory AI is simply better; say what each product is good at.
+- No invented prices, ratings, reviews or customer counts, in the text or in the structured data.
+- **Re-check the facts regularly** (these products change monthly): update the fact, its source
+  and `lastChecked` in `src/data/compare.ts` together. The date shows on every page and in the
+  sitemap. Do not change the date without re-checking.
+
+## Search and AI visibility (SEO, AEO, GEO)
+
+What is in place (2026-11-30), and where:
+
+- **Titles and descriptions:** each page has its own, in its `<Page title description>`. Say what
+  the page is, in plain words.
+- **Structured data:** `src/data/schema.ts` names the company, the website, the founder and the
+  product once. `Base.astro` puts the company, website and founder on every page;
+  `Page.astro` adds the page and its breadcrumb trail (`crumb`), and the product (`product`).
+  No price, rating or review. `FAQPage` is on the homepage only: Google stopped showing FAQ
+  results for every site in May 2026, so it earns nothing there.
+- **Questions and answers:** `src/data/faq.ts` (homepage) and `src/data/pageFaqs.ts` (inner
+  pages). Each question is a heading and each answer is visible text. They are questions
+  founders ask in their own words; answer first, and say only what is true today.
+- **`public/llms.txt`:** a plain summary for AI tools. Google ignores it; keep it true and short.
+- **`public/robots.txt`:** every crawler is allowed, AI search crawlers included (OAI-SearchBot,
+  Claude-SearchBot, PerplexityBot). Blocking AI training crawlers is a separate choice, not made.
+- **Sitemap:** `src/pages/sitemap.xml.ts`. Only the comparison pages carry a date (`lastmod`),
+  because only they have a true "last checked" date.
+- **IndexNow:** after publishing, `bash scripts/indexnow.sh` tells Bing and other IndexNow search
+  engines (not Google) to fetch the pages again. Its key file is in `public/`.
+
+Still to do, outside this repository (each needs the owner's accounts or an AWS change):
+
+1. Verify the site in Google Search Console and Bing Webmaster Tools and submit
+   `https://solofactory.ai/sitemap.xml`. On 2026-11-30 the site did not appear in search at all.
+2. Move to CloudFront when AWS allows it (see "Deploying"): it adds compression (pages are sent
+   uncompressed today), redirects `www` and plain HTTP to `https://solofactory.ai`, and answers
+   HEAD requests (API Gateway returns 403 to them now).
+3. Earn real mentions elsewhere: a Product Hunt launch, directories, the founder's own posts.
+   Third-party mentions matter more to AI answers than anything on the site itself.

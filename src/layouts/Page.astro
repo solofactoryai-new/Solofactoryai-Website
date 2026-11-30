@@ -6,15 +6,43 @@ import Base from "./Base.astro";
 import Footer from "../components/Footer.astro";
 import Nav from "../components/Nav.astro";
 
+import { ids, pageNodes, softwareNode } from "../data/schema";
+
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  /* The page's name in its breadcrumb trail (Home / Platform). The homepage gives none. */
+  crumb?: string;
+  /* What kind of page this is, for search engines. */
+  pageType?: "WebPage" | "AboutPage" | "ContactPage";
+  /* Adds the product itself (SoftwareApplication) and says the page is about it. */
+  product?: boolean;
+  /* A page that describes itself (the comparison pages, CompareSchema.astro) passes false. */
+  pageSchema?: boolean;
 }
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, ogType, crumb, pageType, product = false, pageSchema = true } = Astro.props;
+
+const site = Astro.site ?? new URL("https://solofactory.ai");
+const schema = pageSchema
+  ? [
+      ...pageNodes(site, Astro.url.pathname, {
+        type: pageType,
+        name: title,
+        description,
+        crumbs: crumb ? [{ label: crumb }] : [],
+        extra: {
+          ...(product ? { about: { "@id": ids(site).software } } : {}),
+          ...(pageType === "AboutPage" ? { mainEntity: { "@id": ids(site).organization } } : {}),
+        },
+      }),
+      ...(product ? [softwareNode(site)] : []),
+    ]
+  : [];
 ---
 
-<Base title={title} description={description} noindex={noindex}>
+<Base title={title} description={description} noindex={noindex} ogType={ogType} schema={schema}>
   <a class="skip-link" href="#main">Skip to content</a>
   <Banner />
   <Nav />

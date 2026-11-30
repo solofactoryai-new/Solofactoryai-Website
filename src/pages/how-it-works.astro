@@ -5,15 +5,18 @@
 import Page from "../layouts/Page.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
+import Faq from "../components/home/Faq.astro";
 import { journey } from "../data/journey";
+import { howItWorksFaq } from "../data/pageFaqs";
 import { routes } from "../config/site";
 
 const liveCount = journey.filter((j) => j.stage === "early").length;
 ---
 
 <Page
-  title="How It Works — SoloFactory AI"
-  description="The journey from an idea to a sustainable business in eight stages: Discover, Validate, Build, Connect, Acquire, Operate, Grow and Sustain. What SoloFactory AI does at each stage today, and what is planned."
+  title="How It Works: Idea to Business in 8 Stages — SoloFactory AI"
+  description="From an idea to a sustainable business in eight stages, from Discover and Validate to Grow and Sustain. What SoloFactory AI does today and what is planned."
+  crumb="How It Works"
 >
   <PageHero
     eyebrow="How it works"
@@ -67,6 +70,7 @@ const liveCount = journey.filter((j) => j.stage === "early").length;
     </div>
   </section>
 
+  <Faq expanded items={howItWorksFaq} title="Validating an idea: common questions" line />
   <CtaBand track="cta_how_it_works" secondary={{ href: routes.workforce, label: "Meet the AI Workforce" }} />
 </Page>
 

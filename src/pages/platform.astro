@@ -9,6 +9,8 @@ import Page from "../layouts/Page.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import { routes } from "../config/site";
+import Faq from "../components/home/Faq.astro";
+import { platformFaq } from "../data/pageFaqs";
 import { workers } from "../data/workers";
 
 const live = workers.filter((w) => w.stage === "early").length;
@@ -81,8 +83,10 @@ const table: { area: string; today: string; next: string; status: "live" | "plan
 ---
 
 <Page
-  title="Platform — SoloFactory AI"
-  description="How SoloFactory AI works: a Founder Brain, a Business Brain and an AI Workforce, connected through shared context and your approval. What exists today and what is planned."
+  title="Platform: A Connected Brain and AI Workforce — SoloFactory AI"
+  description="How SoloFactory AI works: a Business Brain that holds your business context, and AI Workers that act only with your approval. What exists today and what is next."
+  crumb="Platform"
+  product
 >
   <PageHero
     eyebrow="Platform"
@@ -203,6 +207,7 @@ const table: { area: string; today: string; next: string; status: "live" | "plan
     </div>
   </section>
 
+  <Faq expanded items={platformFaq} title="What SoloFactory AI does, and does not do" />
   <CtaBand track="cta_platform" secondary={{ href: routes.workforce, label: "Meet the AI Workforce" }} />
 </Page>
 

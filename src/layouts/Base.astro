@@ -1,18 +1,64 @@
 ---
+/* The document head of every page: title, description, canonical address, social cards, and
+   one JSON-LD graph that names the company, the website and the founder the same way on every
+   page (src/data/schema.ts). A page adds its own nodes (the page itself, its breadcrumb trail,
+   the product) through `schema`. */
 import "@fontsource-variable/inter";
 import "../styles/global.css";
+// The one font file every page needs at once, so the browser can fetch it before the CSS asks.
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { founderLinks, founderName } from "../data/founder";
 import { socials } from "../data/socials";
+import { ids, ORG_DESCRIPTION, SITE_NAME, X_HANDLE } from "../data/schema";
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+const { title, description, noindex = false, ogType = "website", schema = [] } = Astro.props;
+const site = Astro.site ?? new URL("https://solofactory.ai");
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL("/og.png", site);
+const id = ids(site);
+
+const graph = [
+  {
+    "@type": "Organization",
+    "@id": id.organization,
+    name: SITE_NAME,
+    url: id.abs("/"),
+    logo: id.abs("/brand/icon-512.png"),
+    description: ORG_DESCRIPTION,
+    slogan: "Build Your Business. Not Your Team.",
+    email: "support@solofactory.ai",
+    founder: { "@id": id.founder },
+    sameAs: socials.filter((s) => s.href).map((s) => s.href),
+  },
+  {
+    "@type": "WebSite",
+    "@id": id.website,
+    url: id.abs("/"),
+    name: SITE_NAME,
+    description: ORG_DESCRIPTION,
+    publisher: { "@id": id.organization },
+    inLanguage: "en-GB",
+  },
+  {
+    "@type": "Person",
+    "@id": id.founder,
+    name: founderName,
+    jobTitle: "Founder",
+    worksFor: { "@id": id.organization },
+    url: id.abs("/about"),
+    image: id.abs("/founder/rajesh-dayalan.webp"),
+    sameAs: founderLinks.map((l) => l.href),
+  },
+  ...schema,
+];
 ---
 
 <!doctype html>
@@ -23,14 +69,15 @@ const ogImage = new URL("/og.png", Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
     <meta name="theme-color" content="#080808" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SoloFactory AI" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -40,22 +87,12 @@ const ogImage = new URL("/og.png", Astro.site);
     <meta property="og:image:alt" content="SoloFactory AI: Build your business. Not your team." />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={X_HANDLE} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "SoloFactory AI",
-      url: Astro.site?.toString(),
-      logo: new URL("/brand/icon-512.png", Astro.site).toString(),
-      description,
-      slogan: "Build Your Business. Not Your Team.",
-      email: "support@solofactory.ai",
-      founder: { "@type": "Person", name: founderName, sameAs: founderLinks.map((l) => l.href) },
-      sameAs: socials.filter((s) => s.href).map((s) => s.href),
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>

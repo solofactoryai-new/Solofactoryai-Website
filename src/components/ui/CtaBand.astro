@@ -6,19 +6,25 @@ import { routes } from "../../config/site";
 interface Props {
   secondary?: { href: string; label: string };
   track?: string;
+  /* The comparison pages give their own words; every other page keeps the brief's. */
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
 }
-const { secondary = { href: routes.platform, label: "Explore the Platform" }, track = "cta_band" } =
-  Astro.props;
+const {
+  secondary = { href: routes.platform, label: "Explore the Platform" },
+  track = "cta_band",
+  eyebrow = "Start your journey",
+  title = "The future belongs to those who build.",
+  lead = "You have an idea. You have an ambition. You have something worth creating. We are building a new way to turn that ambition into a business.",
+} = Astro.props;
 ---
 
 <section class="section cta-band" aria-labelledby="cta-band-title">
   <div class="container cta-band__inner" data-reveal>
-    <p class="eyebrow">Start your journey</p>
-    <h2 class="cta-band__title" id="cta-band-title">The future belongs to those who build.</h2>
-    <p class="lead cta-band__lead">
-      You have an idea. You have an ambition. You have something worth creating. We are building
-      a new way to turn that ambition into a business.
-    </p>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="cta-band__title" id="cta-band-title">{title}</h2>
+    <p class="lead cta-band__lead">{lead}</p>
     <div class="cta-band__actions">
       <a class="button" href={routes.earlyAccess} data-track={`${track}_early_access`}>Get Early Access <Icon name="arrow-right" /></a>
       <a class="button button--secondary" href={secondary.href} data-track={`${track}_secondary`}>{secondary.label}</a>

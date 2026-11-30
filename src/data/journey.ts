@@ -6,7 +6,9 @@
      notes into statements that become evidence only when the founder accepts them.
    - Build: Features (each small enough to build in a day) and a PRD for each, to give to the
      founder's own build tool; marking a feature ready teaches the Brain what shipped.
-   Everything else is planned. Never mark a stage early without checking the product. */
+   Everything else is planned. Never mark a stage early without checking the product.
+   Updated 2026-11-30 from the product repository (D-176 to D-217): outreach drafts, the
+   commitment ladder, the 21-day sprint and People online (public posts) are live. */
 import type { Stage } from "./workers";
 
 export const journey: {
@@ -21,7 +23,7 @@ export const journey: {
     name: "Discover",
     short: "Find meaningful problems, opportunities and customers.",
     about: "Start from what you know and the problem you care about. Find out who has that problem, and how much it matters to them.",
-    today: "The Research Worker studies the public web and proposes customer segments and an ideal customer profile, with its sources. It can also list companies worth approaching. Nothing is sent to anyone.",
+    today: "The Research Worker studies the public web and proposes customer segments and an ideal customer profile, with its sources. It lists real companies worth approaching and finds public posts where people describe the problem, each with a link, and it drafts your first messages for you to send. Nothing is sent to anyone.",
     planned: "Deeper market and competitor research, kept up to date as your business grows.",
     stage: "early",
   },
@@ -29,7 +31,7 @@ export const journey: {
     name: "Validate",
     short: "Test assumptions and understand whether a real market exists.",
     about: "Talk to real people before you build. Turn what they say into evidence, and let the evidence decide.",
-    today: "SoloFactory prepares interview guides for your customer conversations, then turns your notes into statements you can accept as evidence. Nothing becomes evidence without you.",
+    today: "SoloFactory prepares interview guides for your customer conversations, then turns your notes into statements you can accept as evidence. It tracks what each customer commits (a compliment, a fact, time, an introduction or money), and a 21-day sprint ends in a clear decision. Nothing becomes evidence without you.",
     planned: "Clearer signals of demand across many conversations and experiments.",
     stage: "early",
   },

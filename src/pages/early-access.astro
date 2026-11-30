@@ -4,13 +4,15 @@
    keep: places are offered by email as they open; no date or guarantee is given. */
 import Page from "../layouts/Page.astro";
 import EarlyAccessForm from "../components/EarlyAccessForm.astro";
+import Faq from "../components/home/Faq.astro";
+import { earlyAccessFaq } from "../data/pageFaqs";
 import { routes } from "../config/site";
 
 const forWho = [
+  "You have built a product, often with AI tools, and have no paying customers yet.",
+  "You are partly built and want to show it to people before you add more.",
   "You have an idea and want to find out if it is worth building.",
-  "You are building alone, or with a very small team.",
-  "You have a job and want to build something of your own alongside it.",
-  "You already run a small business and want more capability without more hiring.",
+  "You are building alone, or with a very small team, with or without a job.",
 ];
 
 const next = [
@@ -21,8 +23,9 @@ const next = [
 ---
 
 <Page
-  title="Get Early Access — SoloFactory AI"
-  description="Apply for early access to SoloFactory AI: a connected Brain and AI workforce to help you turn an idea into a business. Research and Product Workers are available in early access today."
+  title="Get Early Access to SoloFactory AI"
+  description="Join the SoloFactory AI early-access list. Tell us what you are building; we invite founders in small groups as places open. Pricing has not been announced."
+  crumb="Early Access"
 >
   <section class="ea" aria-labelledby="page-title">
     <div class="container ea__grid">
@@ -67,6 +70,7 @@ const next = [
       </div>
     </div>
   </section>
+  <Faq expanded items={earlyAccessFaq} title="Early access: common questions" grey />
 </Page>
 
 <style>

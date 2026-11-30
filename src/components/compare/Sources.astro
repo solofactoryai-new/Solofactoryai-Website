@@ -1,0 +1,111 @@
+---
+/* Where each fact came from, and how the page separates fact from opinion. Every comparison
+   page ends with this, so a reader (or an AI tool) can check the claims. */
+import { lastChecked, lastCheckedLabel, platforms, type PlatformId } from "../../data/compare";
+
+interface Props {
+  ids: PlatformId[];
+}
+const { ids } = Astro.props;
+---
+
+<section class="section section--line sources" id="sources" aria-labelledby="sources-title">
+  <div class="container sources__grid">
+    <div data-reveal>
+      <p class="eyebrow">Sources</p>
+      <h2 class="h2" id="sources-title">How we compared</h2>
+      <div class="prose sources__method">
+        <p>
+          <strong>Facts</strong> about other products come from each company's own public website,
+          read on <time datetime={lastChecked}>{lastCheckedLabel}</time>. Where a company does not
+          say something publicly, we write "Not publicly confirmed" instead of guessing.
+        </p>
+        <p>
+          <strong>Analysis</strong> (who a product suits, its strengths, when to choose it) is
+          SoloFactory AI's own opinion, and is labelled as such. We make one of the products on
+          this page, so read our view with that in mind and check each product yourself.
+        </p>
+        <p>
+          Products change quickly. If something here is out of date or wrong, write to
+          <a href="mailto:support@solofactory.ai">support@solofactory.ai</a> and we will correct it.
+        </p>
+      </div>
+    </div>
+    <ul class="sources__list" data-reveal>
+      {ids.map((id) => {
+        const p = platforms[id];
+        return (
+          <li>
+            <p class="sources__name">{p.name}</p>
+            <ul>
+              {p.sources.map((s) => (
+                <li>
+                  {id === "solofactory" ? (
+                    <a href={s.url}>{s.label}</a>
+                  ) : (
+                    <a href={s.url} target="_blank" rel="noopener">{s.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sources__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .sources__method {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .sources__method a {
+    text-underline-offset: 4px;
+  }
+
+  .sources__list {
+    display: grid;
+    gap: 24px;
+  }
+
+  .sources__list > li {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sources__name {
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .sources__list ul {
+    display: grid;
+    gap: 6px;
+  }
+
+  .sources__list a {
+    color: var(--text-secondary);
+    font-size: 15px;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .sources__list a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 800px) {
+    .sources__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

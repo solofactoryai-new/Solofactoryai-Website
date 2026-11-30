@@ -2,6 +2,8 @@
 
 > SoloFactory AI is an AI business team for founders who build alone. It helps a founder go from an idea or a product to their first paying customers: it researches who needs what they are building, drafts their first messages, pulls out what customers actually said, and tells them honestly whether people are committing. The founder approves every step and sends every message themselves. It is in early access.
 
+Positioning: an AI business team for 0-to-1 founders. "You built it. Now get paid."
+
 Vision: "Imagine a world where anyone can own a company that pays them." Brand line: "Build Your Business. Not Your Team." Ambition: help one million people build sustainable businesses (an ambition, not a promised result).
 
 ## What it does today (early access)
@@ -13,7 +15,7 @@ Vision: "Imagine a world where anyone can own a company that pays them." Brand l
 - Pulls out what customers actually said after each conversation.
 - Tracks commitment on a ladder: compliment, fact, time, introduction, money. A compliment is not a commitment.
 - Runs a 21-day sprint that ends in a clear decision, and a weekly review.
-- Finding people who talk about the problem online is in development.
+- Finds public posts where people describe the problem in their own words, each with a link. SoloFactory never posts, replies or contacts anyone.
 
 ## Who it is for
 
@@ -39,6 +41,11 @@ Rajesh Dayalan. He bootstrapped MindPLM, a startup that built an inventory produ
 - [How it works](https://solofactory.ai/how-it-works): the journey from idea to business
 - [AI Workforce](https://solofactory.ai/ai-workforce): each AI Worker and its status
 - [Early access](https://solofactory.ai/early-access): join the early-access list
+- [Compare AI business platforms](https://solofactory.ai/compare): SoloFactory AI, Polsia, Cofounder, NanoCorp and Marblism side by side, with sources
+- [SoloFactory AI vs Polsia](https://solofactory.ai/compare/solofactory-vs-polsia)
+- [SoloFactory AI vs Cofounder](https://solofactory.ai/compare/solofactory-vs-cofounder)
+- [SoloFactory AI vs Marblism](https://solofactory.ai/compare/solofactory-vs-marblism)
+- [Polsia alternatives](https://solofactory.ai/compare/polsia-alternatives): four alternatives for solo founders, and when Polsia is the right choice
 - [Privacy](https://solofactory.ai/privacy)
 
 ## Elsewhere

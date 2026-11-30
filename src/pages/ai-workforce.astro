@@ -7,6 +7,8 @@ import Page from "../layouts/Page.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import Icon from "../components/Icon.astro";
+import Faq from "../components/home/Faq.astro";
+import { workforceFaq } from "../data/pageFaqs";
 import { workers, stageLabel } from "../data/workers";
 import { routes } from "../config/site";
 
@@ -14,6 +16,7 @@ const today: Record<string, string[]> = {
   "Research Worker": [
     "Proposes customer segments and an ideal customer profile from the public web, with its sources.",
     "Lists companies worth approaching, checked against what it finds.",
+    "Finds public posts where people describe the problem in their own words, each with a link.",
     "Prepares interview guides and turns your conversation notes into statements you can accept as evidence.",
   ],
   "Product Worker": [
@@ -32,8 +35,9 @@ const principles = [
 ---
 
 <Page
-  title="AI Workforce — SoloFactory AI"
-  description="Specialised AI Workers for research, product, marketing, sales, finance, operations and customer success, working from one shared Brain with your approval. Research and Product Workers are in early access; the others are planned."
+  title="AI Workforce: AI Workers for Solo Founders — SoloFactory AI"
+  description="Specialised AI Workers that share one Brain and act only with your approval. Research and Product Workers are in early access; five more are planned."
+  crumb="AI Workforce"
 >
   <PageHero
     eyebrow="AI Workforce"
@@ -92,6 +96,7 @@ const principles = [
     </div>
   </section>
 
+  <Faq expanded items={workforceFaq} title="AI Workers: common questions" line />
   <CtaBand track="cta_workforce_page" secondary={{ href: routes.howItWorks, label: "See How It Works" }} />
 </Page>
 

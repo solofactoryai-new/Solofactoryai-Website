@@ -1,0 +1,67 @@
+---
+/* Structured data for a comparison page, as one JSON-LD graph: the page, its breadcrumb trail,
+   the article (on the one-to-one pages) and the products the page is about. Only what the page
+   shows: no prices, ratings, reviews or customer counts. The company, the website and the
+   founder are in Base.astro; this refers to them by their @id (src/data/schema.ts). */
+import { lastChecked, firstPublished, platforms, type PlatformId } from "../../data/compare";
+import { ids, pageNodes, softwareNode, type Crumb } from "../../data/schema";
+
+interface Props {
+  kind: "CollectionPage" | "Article";
+  title: string;
+  headline: string;
+  description: string;
+  crumbs: Crumb[];
+  about: PlatformId[];
+}
+const { kind, title, headline, description, crumbs, about } = Astro.props;
+
+const site = Astro.site ?? new URL("https://solofactory.ai");
+const id = ids(site);
+const url = id.abs(Astro.url.pathname);
+const org = { "@id": id.organization };
+
+const software = about.map((key) => {
+  const p = platforms[key];
+  return key === "solofactory"
+    ? softwareNode(site)
+    : {
+        "@type": "SoftwareApplication",
+        "@id": `${p.url}#software`,
+        name: p.name,
+        url: p.url,
+        applicationCategory: "BusinessApplication",
+      };
+});
+const aboutRefs = software.map((s) => ({ "@id": s["@id"] }));
+
+const graph: Record<string, unknown>[] = [
+  ...pageNodes(site, Astro.url.pathname, {
+    type: kind === "CollectionPage" ? "CollectionPage" : "WebPage",
+    name: title,
+    description,
+    crumbs,
+    extra: { datePublished: firstPublished, dateModified: lastChecked, about: aboutRefs },
+  }),
+  ...software,
+];
+
+if (kind === "Article") {
+  graph.push({
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    image: id.abs("/og.png"),
+    datePublished: firstPublished,
+    dateModified: lastChecked,
+    author: org,
+    publisher: org,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    inLanguage: "en-GB",
+    about: aboutRefs,
+  });
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />

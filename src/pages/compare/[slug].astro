@@ -1,0 +1,304 @@
+---
+/* The one-to-one comparison pages: /compare/solofactory-vs-polsia, -cofounder and -marblism.
+   One template, so the three pages keep the same structure and quality. Facts about each product
+   come from src/data/compare.ts (with their sources); each page's own words come from
+   src/data/comparePages.ts. Facts and opinion are kept apart and labelled. */
+import Page from "../../layouts/Page.astro";
+import CtaBand from "../../components/ui/CtaBand.astro";
+import Faq from "../../components/home/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import CompareHero from "../../components/compare/CompareHero.astro";
+import CompareSchema from "../../components/compare/CompareSchema.astro";
+import CompareTable from "../../components/compare/CompareTable.astro";
+import MoreComparisons from "../../components/compare/MoreComparisons.astro";
+import Sources from "../../components/compare/Sources.astro";
+import { compareRoutes, routes } from "../../config/site";
+import { journey, lastCheckedLabel, platforms, vsRows } from "../../data/compare";
+import { vsPages, type VsPage } from "../../data/comparePages";
+
+export function getStaticPaths() {
+  return vsPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: VsPage;
+}
+const { page } = Astro.props;
+const us = platforms.solofactory;
+const them = platforms[page.them];
+const crumbs = [{ label: "Compare", href: compareRoutes.hub }, { label: page.h1 }];
+---
+
+<Page title={page.title} description={page.description} ogType="article" pageSchema={false}>
+  <CompareHero crumbs={crumbs} eyebrow="Comparison" title="SoloFactory AI" soft={`vs ${them.name}`} lead={page.lead} />
+
+  <section class="section" aria-labelledby="what-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">The two products</p>
+        <h2 class="h2" id="what-title">What each product is</h2>
+      </div>
+      <div class="cmp-two">
+        <article class="cmp-card" data-reveal>
+          <div class="cmp-card__top">
+            <h3 class="cmp-card__name">What is {them.name}?</h3>
+            <span class="status">{them.kind}</span>
+          </div>
+          <p>{them.definition}</p>
+          <dl class="cmp-facts">
+            <div><dt>Built for</dt><dd>{them.audience}</dd></div>
+            <div><dt>Primary focus</dt><dd>{them.focus}</dd></div>
+          </dl>
+          <a class="text-link" href={them.url} target="_blank" rel="noopener">{them.name}'s website<span class="visually-hidden"> (opens in a new tab)</span> <Icon name="arrow-right" /></a>
+        </article>
+        <article class="cmp-card cmp-card--ours" data-reveal>
+          <div class="cmp-card__top">
+            <h3 class="cmp-card__name">What is {us.name}?</h3>
+            <span class="status status--live">{us.kind}</span>
+          </div>
+          <p>{us.definition}</p>
+          <dl class="cmp-facts">
+            <div><dt>Built for</dt><dd>{us.audience}</dd></div>
+            <div><dt>Primary focus</dt><dd>{us.focus}</dd></div>
+          </dl>
+          <a class="text-link" href={routes.platform}>How SoloFactory AI works <Icon name="arrow-right" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="table-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Side by side</p>
+        <h2 class="h2" id="table-title">{us.name} vs {them.name}: feature comparison</h2>
+        <p class="lead">
+          What each product says it does, from its own website on {lastCheckedLabel}. "Not publicly
+          confirmed" means we could not find it stated publicly, not that the product lacks it.
+        </p>
+      </div>
+      <CompareTable
+        caption={`${us.name} and ${them.name}, compared feature by feature`}
+        corner="Compared on"
+        columns={[us.name, them.name]}
+        ours={0}
+        rows={vsRows.map((r) => ({ label: r.label, cells: [us[r.key], them[r.key]] }))}
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="philosophy-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Product philosophy</p>
+        <h2 class="h2" id="philosophy-title">{page.philosophyTitle}</h2>
+        <p class="cmp-opinion"><span class="chip chip--dashed">Our analysis</span> This section is SoloFactory AI's opinion, based on the facts above.</p>
+      </div>
+      <div class="cmp-two">
+        <div class="cmp-block" data-reveal>
+          <h3 class="cmp-sub">How the two think differently</h3>
+          <div class="prose cmp-prose">
+            {page.philosophy.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div data-reveal>
+          <h3 class="cmp-sub">Who does the work, and who decides</h3>
+          <div class="prose cmp-prose">
+            {page.autonomy.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="workflow-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Workflows</p>
+        <h2 class="h2" id="workflow-title">Finding customers and building the product</h2>
+      </div>
+      <div class="cmp-block">
+        <h3 class="cmp-sub" data-reveal>Customer acquisition</h3>
+        <div class="cmp-two">
+          <div class="cmp-card" data-reveal>
+            <p class="cmp-card__lead">{them.name}</p>
+            <p>{page.acquisition.them}</p>
+          </div>
+          <div class="cmp-card cmp-card--ours" data-reveal>
+            <p class="cmp-card__lead">{us.name}</p>
+            <p>{page.acquisition.us}</p>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-block">
+        <h3 class="cmp-sub" data-reveal>Product development</h3>
+        <div class="cmp-two">
+          <div class="cmp-card" data-reveal>
+            <p class="cmp-card__lead">{them.name}</p>
+            <p>{page.product.them}</p>
+          </div>
+          <div class="cmp-card cmp-card--ours" data-reveal>
+            <p class="cmp-card__lead">{us.name}</p>
+            <p>{page.product.us}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h2" id="pricing-title">What each one costs</h2>
+      </div>
+      <div class="cmp-two">
+        <div class="cmp-card" data-reveal>
+          <p class="cmp-card__lead">{them.name}</p>
+          <p>{them.pricing}</p>
+        </div>
+        <div class="cmp-card cmp-card--ours" data-reveal>
+          <p class="cmp-card__lead">{us.name}</p>
+          <p>{us.pricing}</p>
+        </div>
+      </div>
+      <p class="cmp-note" data-reveal>
+        {page.pricingNote} Prices change: check <a href={them.pricingUrl ?? them.url} target="_blank" rel="noopener">{them.name}'s own page<span class="visually-hidden"> (opens in a new tab)</span></a> before you decide.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="strengths-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Strengths</p>
+        <h2 class="h2" id="strengths-title">Where each product is strong</h2>
+        <p class="cmp-opinion"><span class="chip chip--dashed">Our analysis</span> Our reading of each product's public material, not a hands-on test of {them.name}.</p>
+      </div>
+      <div class="cmp-two">
+        <div class="cmp-card" data-reveal>
+          <p class="cmp-card__lead">{them.name}</p>
+          <ul class="cmp-points">{them.strengths.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div class="cmp-card cmp-card--ours" data-reveal>
+          <p class="cmp-card__lead">{us.name}</p>
+          <ul class="cmp-points">{us.strengths.map((s) => <li>{s}</li>)}</ul>
+          <p><strong>Worth knowing:</strong> {us.limits.join(" ")}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="choose-them-title">
+    <div class="container">
+      <div class="cmp-two choose">
+        <div data-reveal>
+          <p class="eyebrow">Which founder should choose which</p>
+          <h2 class="h2" id="choose-them-title">When should you choose {them.name}?</h2>
+          <p class="cmp-opinion"><span class="chip chip--dashed">Our analysis</span></p>
+          <ul class="cmp-points choose__points">{page.chooseThem.map((s) => <li>{s}</li>)}</ul>
+          <a class="text-link choose__link" href={them.url} target="_blank" rel="noopener">Visit {them.name}<span class="visually-hidden"> (opens in a new tab)</span> <Icon name="arrow-right" /></a>
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">You built it. Now get paid.</p>
+          <h2 class="h2" id="choose-us-title">When should you choose {us.name}?</h2>
+          <p class="cmp-opinion"><span class="chip chip--dashed">Our analysis</span></p>
+          <ul class="cmp-points choose__points">{page.chooseUs.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </div>
+
+      <div class="journey" data-reveal>
+        <h3 class="cmp-sub">The customer-first 0-to-1 journey in {us.name}</h3>
+        <ol class="journey__steps">
+          {journey.map((j, i) => (
+            <li>
+              <span class="journey__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="journey__name">{j.step}</span>
+              <span class="journey__text">{j.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="cmp-note">
+          Every step above is in early access today. The AI prepares the work; you approve it and
+          send every message yourself. Nothing here promises revenue: it shows you, honestly,
+          whether people are committing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq expanded items={page.faq} eyebrow="Questions" title={`${us.name} vs ${them.name}: common questions`} grey />
+  <Sources ids={["solofactory", page.them]} />
+  <MoreComparisons grey />
+  <CtaBand
+    track={`cta_compare_${page.them}`}
+    eyebrow="You built it. Now get paid."
+    title="Start building your business with SoloFactory AI."
+    lead="Find the people who need what you built, hear what they actually say, and learn whether they will pay. In early access now."
+    secondary={{ href: routes.platform, label: "Explore SoloFactory AI" }}
+  />
+  <CompareSchema kind="Article" title={page.title} headline={page.h1} description={page.description} crumbs={crumbs} about={["solofactory", page.them]} />
+</Page>
+
+<style>
+  .choose {
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .choose .h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+  }
+
+  .choose__points {
+    margin-top: 24px;
+  }
+
+  .choose__link {
+    margin-top: 24px;
+  }
+
+  .journey {
+    margin-top: clamp(56px, 7vw, 96px);
+  }
+
+  .journey__steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--border);
+  }
+
+  .journey__steps li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 24px 20px;
+    background: var(--bg);
+  }
+
+  .journey__n {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .journey__name {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .journey__text {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  @media (max-width: 1000px) {
+    .journey__steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

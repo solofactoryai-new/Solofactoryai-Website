@@ -1,0 +1,92 @@
+---
+/* The comparison pages, as links to each other. The page a reader is on is left out. */
+import Icon from "../Icon.astro";
+import { comparePages } from "../../data/compare";
+
+interface Props {
+  title?: string;
+  eyebrow?: string;
+  grey?: boolean;
+}
+const { title = "More comparisons", eyebrow = "Keep comparing", grey = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, "");
+const pages = comparePages.filter((p) => p.href !== here);
+---
+
+<section class:list={["section more", { "section--alt": grey }]} aria-labelledby="more-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h2" id="more-title">{title}</h2>
+    </div>
+    <ul class="more__list">
+      {pages.map((p) => (
+        <li data-reveal>
+          <a class="more__card" href={p.href} data-track="compare_more">
+            <span class="more__name">{p.label}</span>
+            <span class="more__text">{p.text}</span>
+            <span class="more__go">Read the comparison <Icon name="arrow-right" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .more__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .more__card {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.2s var(--ease);
+  }
+
+  .more__card:hover {
+    border-color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  .more__name {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .more__text {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .more__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .more__go :global(svg) {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .more__card:hover .more__go :global(svg) {
+    transform: translateX(2px);
+  }
+</style>

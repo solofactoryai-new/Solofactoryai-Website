@@ -1,7 +1,26 @@
 ---
-/* Questions founders ask (src/data/faq.ts), as open-and-close answers, plus the same questions
-   as FAQPage data for search engines and AI tools. */
-import { faq } from "../../data/faq";
+/* Questions and answers. The homepage passes nothing and gets the founders' questions
+   (src/data/faq.ts); other pages pass their own. Each question is a heading, so search engines
+   and AI tools can find it, and the answer is plain text in the page.
+
+   `expanded` shows every answer at once: the inner and comparison pages use it, because text
+   that is always visible is the most reliable for answer engines. `structured` also gives the
+   questions as FAQPage data. Only the homepage does (the founder's request, 2026-11-29): Google
+   stopped showing FAQ rich results for every site in May 2026, so the markup earns nothing
+   there. It is harmless, and it must always match the visible text. */
+import { faq as homeFaq } from "../../data/faq";
+
+interface Props {
+  items?: { q: string; a: string }[];
+  eyebrow?: string;
+  title?: string;
+  grey?: boolean;
+  line?: boolean;
+  expanded?: boolean;
+  structured?: boolean;
+}
+const { items, eyebrow = "Questions", title = "What founders ask us", grey = false, line = false, expanded = false, structured = items === undefined } = Astro.props;
+const faq = items ?? homeFaq;
 
 const data = {
   "@context": "https://schema.org",
@@ -14,22 +33,22 @@ const data = {
 };
 ---
 
-<section class="section faq" id="faq" aria-labelledby="faq-title">
+<section class:list={["section faq", { "section--alt": grey, "section--line": line }]} id="faq" aria-labelledby="faq-title">
   <div class="container container--narrow">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">Questions</p>
-      <h2 class="h2" id="faq-title">What founders ask us</h2>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h2" id="faq-title">{title}</h2>
     </div>
     <div class="faq__list" data-reveal>
       {faq.map((f, i) => (
-        <details class="faq__item" open={i === 0}>
-          <summary class="faq__q">{f.q}</summary>
+        <details class="faq__item" open={expanded || i === 0}>
+          <summary class="faq__q"><h3 class="faq__qh">{f.q}</h3></summary>
           <p class="faq__a">{f.a}</p>
         </details>
       ))}
     </div>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+  {structured && <script type="application/ld+json" set:html={JSON.stringify(data)} />}
 </section>
 
 <style>
@@ -51,6 +70,12 @@ const data = {
     font-size: 18px;
     font-weight: 600;
     list-style: none;
+  }
+
+  .faq__qh {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
   }
 
   .faq__q::-webkit-details-marker {

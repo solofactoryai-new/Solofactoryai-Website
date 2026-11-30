@@ -1,0 +1,347 @@
+---
+/* /compare: the comparison hub. What the AI business platforms are for, one table of all five,
+   the three kinds of product people mix up, which founder each suits, and links to the detailed
+   pages. Facts come from src/data/compare.ts (with sources); opinion is labelled "Our analysis".
+   SoloFactory AI is not declared the winner: each product is named for what it does best. */
+import Page from "../../layouts/Page.astro";
+import CtaBand from "../../components/ui/CtaBand.astro";
+import Faq from "../../components/home/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import CompareHero from "../../components/compare/CompareHero.astro";
+import CompareSchema from "../../components/compare/CompareSchema.astro";
+import CompareTable from "../../components/compare/CompareTable.astro";
+import MoreComparisons from "../../components/compare/MoreComparisons.astro";
+import Sources from "../../components/compare/Sources.astro";
+import { routes } from "../../config/site";
+import { journey, lastCheckedLabel, models, platforms, type PlatformId } from "../../data/compare";
+import { hub, hubFaq, problems, vsPages } from "../../data/comparePages";
+
+const order: PlatformId[] = ["polsia", "cofounder", "nanocorp", "marblism", "solofactory"];
+const us = platforms.solofactory;
+const crumbs = [{ label: "Compare" }];
+const [h1Main, h1Soft] = hub.h1.split(": ");
+
+const today = [
+  "Idea briefs that name the riskiest assumptions",
+  "Ideal-customer research with sources",
+  "Real companies and public posts to approach, with links",
+  "First outreach messages, drafted for you to send",
+  "Interview guides and AI analysis of your interview notes",
+  "Commitment tracking: compliment, fact, time, intro, money",
+  "A 21-day validation sprint, a weekly review and a recommended next action",
+];
+---
+
+<Page title={hub.title} description={hub.description} pageSchema={false}>
+  <CompareHero crumbs={crumbs} eyebrow="Compare" title={`${h1Main}:`} soft={h1Soft} lead={hub.lead} />
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Why this matters</p>
+        <h2 class="h2" id="why-title">One founder, the work of a team</h2>
+        <div class="prose cmp-prose">
+          <p>
+            A few years ago, starting a company meant hiring: a developer, a marketer, someone for
+            support. Today a solo founder can hand much of that work to AI. AI coding tools build
+            products in days, and a newer group of platforms goes further, offering to run parts
+            of the business, or all of it.
+          </p>
+          <p>
+            These platforms are often compared as if they were the same thing. They are not.
+            <strong>They solve four different problems</strong>, and choosing well starts with
+            knowing which problem is yours.
+          </p>
+        </div>
+      </div>
+      <ul class="cmp-four">
+        {problems.map((p, i) => (
+          <li class:list={["cmp-card", { "cmp-card--ours": p.who === us.name }]} data-reveal>
+            <span class="problem__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="cmp-card__lead">{p.title}</h3>
+            <p>{p.text}</p>
+            <p class="problem__who"><span class="visually-hidden">Examples: </span>{p.who}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="us-title">
+    <div class="container cmp-two fit">
+      <div data-reveal>
+        <p class="eyebrow">Where SoloFactory AI fits</p>
+        <h2 class="h2" id="us-title">You built it. <span class="soft">Now get paid.</span></h2>
+        <div class="prose cmp-prose fit__prose">
+          <p>{us.definition}</p>
+          <p>
+            Our approach is <strong>customer-first</strong>. With AI tools, building is no longer
+            the hard part; getting someone to pay is. So SoloFactory AI does not start by building
+            or automating. It starts with the people who might buy: who they are, what they say
+            when you talk to them, and whether they commit.
+          </p>
+          <p>
+            The long-term aim is to help founders grow from first revenue into a sustainable
+            business, and in time a $1 million one. That is an ambition, not a promise. What
+            exists today is the first step: your first paying customers.
+          </p>
+        </div>
+        <a class="text-link fit__link" href={routes.platform}>Explore SoloFactory AI <Icon name="arrow-right" /></a>
+      </div>
+      <div class="cmp-card cmp-card--ours" data-reveal>
+        <div class="cmp-card__top">
+          <h3 class="cmp-card__name">What it does today</h3>
+          <span class="status status--live">Early Access</span>
+        </div>
+        <ul class="cmp-points">{today.map((t) => <li>{t}</li>)}</ul>
+        <dl class="cmp-facts">
+          <div><dt>How it works</dt><dd>The AI prepares the work. You approve it and send every message yourself.</dd></div>
+          <div><dt>Not available</dt><dd>It does not build your product, run ads, post on social media or send email. Marketing, Sales, Finance, Operations and Customer Success AI Workers are planned.</dd></div>
+          <div><dt>Pricing</dt><dd>{us.pricing}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="table" aria-labelledby="table-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">The comparison</p>
+        <h2 class="h2" id="table-title">Five AI business platforms, side by side</h2>
+        <p class="lead">
+          What each product says about itself on its own website, checked on {lastCheckedLabel}.
+          Each name links to the official site.
+        </p>
+      </div>
+      <CompareTable
+        caption="Polsia, Cofounder, NanoCorp, Marblism and SoloFactory AI compared"
+        corner="Platform"
+        columns={["Core positioning", "Primary focus", "How the work gets done", "Pricing"]}
+        rows={order.map((id) => {
+          const p = platforms[id];
+          return {
+            label: p.name,
+            href: id === "solofactory" ? undefined : p.url,
+            note: id === "solofactory" ? "Our product" : p.maker,
+            cells: [p.positioning, p.focus, p.autonomyShort, p.pricingShort],
+          };
+        })}
+      />
+      <p class="cmp-note" data-reveal>
+        Prices and features change often. <a href="#sources">See the sources</a> and check each
+        product's own site before you decide.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="models-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Three kinds of product</p>
+        <h2 class="h2" id="models-title">Autonomous AI agents, AI employees and AI business teams</h2>
+        <p class="lead">
+          The three terms are used loosely. The real difference is who acts, and who decides.
+        </p>
+      </div>
+      <ul class="cmp-three">
+        {models.map((m) => (
+          <li class="cmp-card" data-reveal>
+            <h3 class="cmp-card__name">{m.name}</h3>
+            <p>{m.text}</p>
+            <p class="problem__who">{m.examples}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="cmp-note" data-reveal>
+        Cofounder sits between the first and the third: it supplies the tools and departments, and
+        how much happens without you depends on the AI agent you connect.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fit-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Which one fits you</p>
+        <h2 class="h2" id="fit-title">The right platform depends on where you are</h2>
+        <p class="cmp-opinion"><span class="chip chip--dashed">Our analysis</span> Our opinion, from each product's public material. We have not run a hands-on test of the other four.</p>
+      </div>
+      <ul class="picks">
+        {order.map((id) => {
+          const p = platforms[id];
+          const page = vsPages.find((v) => v.them === id);
+          return (
+            <li class="picks__row" data-reveal>
+              <div>
+                <h3 class="picks__name">{p.name}</h3>
+                <span class:list={["status", { "status--live": id === "solofactory" }]}>{p.kind}</span>
+              </div>
+              <p class="picks__for"><strong>Best for:</strong> {p.bestFor}</p>
+              <div class="picks__links">
+                {id === "solofactory" ? (
+                  <a class="text-link" href={routes.earlyAccess} data-track="compare_hub_early_access">Get early access <Icon name="arrow-right" /></a>
+                ) : (
+                  <>
+                    {page && <a class="text-link" href={page.href}>{us.name} vs {p.name} <Icon name="arrow-right" /></a>}
+                    <a class="picks__site" href={p.url} target="_blank" rel="noopener">Official website<span class="visually-hidden"> of {p.name} (opens in a new tab)</span></a>
+                  </>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="journey-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">The customer-first approach</p>
+        <h2 class="h2" id="journey-title">From a built product to a first paying customer</h2>
+        <p class="lead">How the 0-to-1 journey works in SoloFactory AI today. Every step is in early access.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        {journey.map((j, i) => (
+          <li>
+            <span class="steps__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span class="steps__name">{j.step}</span>
+            <span class="steps__text">{j.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <MoreComparisons title="Detailed comparisons" eyebrow="Go deeper" />
+  <Faq expanded items={hubFaq} eyebrow="Questions" title="AI business platforms: common questions" grey />
+  <Sources ids={order} />
+  <CtaBand
+    track="cta_compare_hub"
+    eyebrow="You built it. Now get paid."
+    title="Start building your business with SoloFactory AI."
+    lead="Find the people who need what you built, hear what they actually say, and learn whether they will pay. In early access now."
+    secondary={{ href: routes.platform, label: "Explore SoloFactory AI" }}
+  />
+  <CompareSchema kind="CollectionPage" title={hub.title} headline={hub.h1} description={hub.description} crumbs={crumbs} about={order} />
+</Page>
+
+<style>
+  .problem__n {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .problem__who {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text) !important;
+    font-size: 14px !important;
+    font-weight: 600;
+  }
+
+  .fit {
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .fit__prose {
+    margin-top: 24px;
+  }
+
+  .fit__link {
+    margin-top: 28px;
+  }
+
+  .picks {
+    border-top: 1px solid var(--border);
+  }
+
+  .picks__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px 32px;
+    align-items: start;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .picks__name {
+    margin-bottom: 10px;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .picks__for {
+    color: var(--text-secondary);
+    font-size: 17px;
+  }
+
+  .picks__for strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .picks__links {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .picks__site {
+    color: var(--text-secondary);
+    text-underline-offset: 4px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--border);
+  }
+
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 24px 20px;
+    background: var(--bg);
+  }
+
+  .steps__n {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .steps__name {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .steps__text {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  @media (max-width: 1000px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .picks__row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>
