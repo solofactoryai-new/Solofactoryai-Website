@@ -29,6 +29,14 @@ export const compareRoutes = {
   polsiaAlternatives: "/compare/polsia-alternatives",
 } as const;
 
+/* The app (production, D-219 in solofactory-ai): sign-up is open there, so the main buttons
+   start a founder straight away. The early-access page stays for anyone not ready yet. */
+export const APP_URL = "https://app.solofactory.ai";
+export const app = {
+  signIn: `${APP_URL}/accounts/login/`,
+  start: `${APP_URL}/accounts/register/`,
+} as const;
+
 /* The top bar: six pages in the middle (Investors added 2026-11-29), early access on the right. */
 export const mainNav = [
   { href: routes.platform, label: "Platform" },

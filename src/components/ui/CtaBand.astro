@@ -1,7 +1,7 @@
 ---
 /* The closing call to action on every page: the brief's final message and the two actions. */
 import Icon from "../Icon.astro";
-import { routes } from "../../config/site";
+import { app, routes } from "../../config/site";
 
 interface Props {
   secondary?: { href: string; label: string };
@@ -26,7 +26,7 @@ const {
     <h2 class="cta-band__title" id="cta-band-title">{title}</h2>
     <p class="lead cta-band__lead">{lead}</p>
     <div class="cta-band__actions">
-      <a class="button" href={routes.earlyAccess} data-track={`${track}_early_access`}>Get Early Access <Icon name="arrow-right" /></a>
+      <a class="button" href={app.start} data-track={`${track}_start`}>Start now <Icon name="arrow-right" /></a>
       <a class="button button--secondary" href={secondary.href} data-track={`${track}_secondary`}>{secondary.label}</a>
     </div>
   </div>

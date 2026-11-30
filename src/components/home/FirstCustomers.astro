@@ -5,7 +5,7 @@
    honest read. Every step here is in early access now; anything still in development says so.
    No price yet (the founder's choice). */
 import Icon, { type IconName } from "../Icon.astro";
-import { routes } from "../../config/site";
+import { app } from "../../config/site";
 
 const stages: { name: string; advice: string; icon: IconName }[] = [
   { name: "Just an idea", advice: "Don't build yet. Talk to 10 people who have the problem first.", icon: "sprout" },
@@ -92,7 +92,7 @@ const steps: { title: string; text: string }[] = [
     </div>
 
     <div class="first__cta" data-reveal>
-      <a class="button" href={routes.earlyAccess} data-track="cta_first_customers_early_access">Get Early Access <Icon name="arrow-right" /></a>
+      <a class="button" href={app.start} data-track="cta_first_customers_start">Start now <Icon name="arrow-right" /></a>
     </div>
   </div>
 </section>

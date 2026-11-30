@@ -2,7 +2,7 @@
 /* The black top bar, as in the product (PRD 2.10): the white logo, the five main pages (the
    current one marked) and one white call to action. On phones the links fold into a menu. */
 import Logo from "./Logo.astro";
-import { HOME, mainNav, routes } from "../config/site";
+import { HOME, app, mainNav } from "../config/site";
 
 const here = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = mainNav;
@@ -19,7 +19,8 @@ const links = mainNav;
           </li>
         ))}
       </ul>
-      <a class="topbar__cta" href={routes.earlyAccess} data-track="cta_nav_early_access">Get Early Access</a>
+      <a class="topbar__signin" href={app.signIn} data-track="cta_nav_sign_in">Sign in</a>
+      <a class="topbar__cta" href={app.start} data-track="cta_nav_start">Start now</a>
     </nav>
     <button
       class="topbar__toggle"
@@ -122,6 +123,22 @@ const links = mainNav;
   }
 
   /* The one call to action in the bar: white, so it stands out on black. */
+  .topbar__signin {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 6px;
+    color: var(--topbar-text);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .topbar__signin:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .topbar__cta {
     display: inline-flex;
     align-items: center;
