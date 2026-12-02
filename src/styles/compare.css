@@ -44,15 +44,15 @@
 }
 
 .cmp-card__name {
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 650;
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .cmp-card__lead {
   color: var(--text);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 550;
   line-height: 1.45;
   letter-spacing: -0.01em;
@@ -104,10 +104,10 @@
 /* A small heading inside a section. */
 .cmp-sub {
   margin-bottom: 20px;
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 650;
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .cmp-block + .cmp-block {

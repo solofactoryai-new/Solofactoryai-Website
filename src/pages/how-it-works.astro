@@ -139,10 +139,10 @@ const liveCount = journey.filter((j) => j.stage === "early").length;
   }
 
   .stage__name {
-    font-size: clamp(32px, 4vw, 52px);
-    font-weight: 650;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .stage:not(.stage--live) .stage__name {
@@ -152,11 +152,11 @@ const liveCount = journey.filter((j) => j.stage === "early").length;
   .stage__body {
     display: grid;
     gap: 16px;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .stage__short {
-    font-size: clamp(20px, 1.8vw, 24px);
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.015em;
