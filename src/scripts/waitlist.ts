@@ -23,7 +23,7 @@ export function validate(fields: Fields): Partial<Record<keyof Fields, string>> 
   else if (!EMAIL.test(fields.email.trim())) errors.email = "Please enter a valid email address, like name@company.com.";
   if (!fields.stage) errors.stage = "Please choose where you are with your business.";
   if (fields.building.trim().length < 3) errors.building = "Please tell us, in a few words, what you are trying to build.";
-  if (!fields.consent) errors.consent = "Please agree, so we can email you about early access.";
+  if (!fields.consent) errors.consent = "Please agree, so we can email you news.";
   return errors;
 }
 
@@ -103,7 +103,7 @@ export function initWaitlist(form: HTMLFormElement): void {
     if (!endpoint) {
       show(
         "info",
-        "Thank you. Early-access sign-up is not connected on this page yet, so nothing was sent. Please come back soon.",
+        "Thank you. This form is not connected yet, so nothing was sent. Please come back soon.",
       );
       return;
     }
@@ -141,7 +141,7 @@ export function initWaitlist(form: HTMLFormElement): void {
       form.reset();
       setErrors({});
       track("form_submit_success");
-      show("success", `Thank you, ${entry.name}. You're on the SoloFactory AI early-access list. We'll email you as places open.`);
+      show("success", `Thank you, ${entry.name}. You're on the SoloFactory AI list. We'll email you news.`);
     } catch {
       track("form_error");
       show("error", "We couldn't send that just now. Please check your connection and try again.");

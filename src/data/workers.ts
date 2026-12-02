@@ -67,6 +67,6 @@ export const workers: {
 ];
 
 export const stageLabel: Record<Stage, string> = {
-  early: "Early Access",
+  early: "Available now",
   planned: "Planned",
 };

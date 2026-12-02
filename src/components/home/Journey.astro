@@ -24,7 +24,7 @@ const stages = journey.map((j) => ({ name: j.name, text: j.short, live: j.stage 
         <li class:list={["journey__stage", { "journey__stage--live": s.live }]} data-reveal>
           <div class="journey__top">
             <span class="journey__n">{String(i + 1).padStart(2, "0")}</span>
-            <span class:list={["status", s.live ? "status--live" : "status--planned"]}>{s.live ? "Early Access" : "Planned"}</span>
+            <span class:list={["status", s.live ? "status--live" : "status--planned"]}>{s.live ? "Available now" : "Planned"}</span>
           </div>
           <h3 class="h3">{s.name}</h3>
           <p class="muted">{s.text}</p>

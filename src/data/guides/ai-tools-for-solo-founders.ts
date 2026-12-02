@@ -144,7 +144,7 @@ export const aiToolsForSoloFounders: Guide = {
             [
               `<a href="/platform">SoloFactory AI</a> (ours)`,
               "An AI business team for solo founders: it researches who needs the product, finds companies and public posts to approach, drafts first messages for you to send, analyses your interview notes and tracks whether customers commit.",
-              "In early access. Pricing has not been announced",
+              "Available now. Pricing has not been announced",
             ],
           ],
         },
@@ -248,7 +248,7 @@ export const aiToolsForSoloFounders: Guide = {
       "Turns what customers ask for into small features, each with a requirements document to give to the builder you already use.",
     ],
     doesNot:
-      "It does not write code, host your app, record calls, take payments or automate other tools, and it sends nothing on your behalf. It is in early access and its pricing has not been announced.",
+      "It does not write code, host your app, record calls, take payments or automate other tools, and it sends nothing on your behalf. It is available now and its pricing has not been announced.",
   },
   faq: [
     {

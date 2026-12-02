@@ -32,7 +32,7 @@ const layers = [
   {
     id: "business-brain",
     name: "Business Brain",
-    status: "Early Access",
+    status: "Available now",
     tone: "live",
     lead: "A connected understanding of each business.",
     points: [
@@ -40,12 +40,12 @@ const layers = [
       "Connects the research, customer evidence, decisions and results that matter.",
       "Helps identify problems, opportunities and the next sensible step.",
     ],
-    today: "In early access: it keeps your brief, research, accepted customer evidence, decisions and outcomes, and gives advice you can turn into tasks.",
+    today: "Available now: it keeps your brief, research, accepted customer evidence, decisions and outcomes, and gives advice you can turn into tasks.",
   },
   {
     id: "ai-workforce",
     name: "AI Workforce",
-    status: `Early Access: ${live} of ${workers.length} Workers`,
+    status: `Available now: ${live} of ${workers.length} Workers`,
     tone: "live",
     lead: "Specialised AI Workers that perform defined business tasks.",
     points: [
@@ -53,7 +53,7 @@ const layers = [
       "Workers use the same shared, permitted context.",
       "Every action needs your approval first.",
     ],
-    today: "In early access: the Research Worker and the Product Worker. Marketing, Sales, Finance, Operations and Customer Success are planned.",
+    today: "Available now: the Research Worker and the Product Worker. Marketing, Sales, Finance, Operations and Customer Success are planned.",
   },
 ];
 
@@ -198,7 +198,7 @@ const table: { area: string; today: string; next: string; status: "live" | "plan
                 <th scope="row">{r.area}</th>
                 <td>{r.today}</td>
                 <td>{r.next}</td>
-                <td><span class:list={["status", r.status === "live" ? "status--live" : "status--planned"]}>{r.status === "live" ? "Early Access" : "Planned"}</span></td>
+                <td><span class:list={["status", r.status === "live" ? "status--live" : "status--planned"]}>{r.status === "live" ? "Available now" : "Planned"}</span></td>
               </tr>
             ))}
           </tbody>

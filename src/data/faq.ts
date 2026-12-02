@@ -38,7 +38,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Is SoloFactory AI available now?",
-    a: "Yes, in early access. Join the early-access list on this site and we will be in touch. Pricing will be announced later.",
+    a: "Yes. Sign-up is open: press Start now, type what you are building, then create a free account. Pricing has not been announced.",
   },
   {
     q: "Who is behind SoloFactory AI?",

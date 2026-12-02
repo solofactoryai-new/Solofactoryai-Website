@@ -1,12 +1,12 @@
 # SoloFactory AI
 
-> SoloFactory AI is an AI business team for founders who build alone. It helps a founder go from an idea or a product to their first paying customers: it researches who needs what they are building, drafts their first messages, pulls out what customers actually said, and tells them honestly whether people are committing. The founder approves every step and sends every message themselves. It is in early access.
+> SoloFactory AI is an AI business team for founders who build alone. It helps a founder go from an idea or a product to their first paying customers: it researches who needs what they are building, drafts their first messages, pulls out what customers actually said, and tells them honestly whether people are committing. The founder approves every step and sends every message themselves. It is available now: sign-up is open at https://app.solofactory.ai/.
 
 Positioning: an AI business team for 0-to-1 founders. "You built it. Now get paid."
 
 Vision: "Imagine a world where anyone can own a company that pays them." Brand line: "Build Your Business. Not Your Team." Ambition: help one million people build sustainable businesses (an ambition, not a promised result).
 
-## What it does today (early access)
+## What it does today
 
 - Writes up the founder's idea from one answer (the problem, the solution, who it is for) and names the riskiest guesses to test.
 - Researches the ideal customer with real, cited sources.
@@ -40,7 +40,8 @@ Rajesh Dayalan. He bootstrapped MindPLM, a startup that built an inventory produ
 - [Platform](https://solofactory.ai/platform): the connected Brain and the AI workforce
 - [How it works](https://solofactory.ai/how-it-works): the journey from idea to business
 - [AI Workforce](https://solofactory.ai/ai-workforce): each AI Worker and its status
-- [Early access](https://solofactory.ai/early-access): join the early-access list
+- [Start now](https://app.solofactory.ai/): type what you are building, then create a free account
+- [Stay in touch](https://solofactory.ai/early-access): not ready yet? leave your details for news
 - [Compare AI business platforms](https://solofactory.ai/compare): SoloFactory AI, Polsia, Cofounder, NanoCorp and Marblism side by side, with sources
 - [SoloFactory AI vs Polsia](https://solofactory.ai/compare/solofactory-vs-polsia)
 - [SoloFactory AI vs Cofounder](https://solofactory.ai/compare/solofactory-vs-cofounder)

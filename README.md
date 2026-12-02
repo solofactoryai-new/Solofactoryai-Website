@@ -194,7 +194,8 @@ The page keeps to these, and changes should too:
 - The brand is always written **SoloFactory AI**.
 - It speaks to every kind of entrepreneur, not only software founders.
 - No invented customers, numbers, testimonials, partner logos or investor names.
-- What exists today is marked **In early access**; everything else is marked **On our roadmap** or
+- What exists today is marked **Available now** (sign-up has been open since 2026-11-30; it was
+  "In early access" before 2026-12-02); everything else is marked **On our roadmap** or
   **In development**. The credits, founder support and marketplace are not presented as available.
 - No promise of investment, funding, an acquisition or an exit.
 - Illustrations are concepts, not product screenshots, and say so.
@@ -253,7 +254,7 @@ Rules for these pages:
   `sources`; where no honest figure exists, the guide says so. Our own starting points (how many
   people to list, how long to run a test) are worded as suggestions. Examples (messages, conversations, pass lines) are labelled as
   examples.
-- The part "Where SoloFactory AI helps" says only what is in early access today, in the same words
+- The part "Where SoloFactory AI helps" says only what is available today, in the same words
   as `src/data/compare.ts` and `src/data/pageFaqs.ts`. No price, no promise of customers or revenue.
 - A statement about a book, a study or another product comes from its own source, read on the
   date shown. The tools guide (`ai-tools-for-solo-founders.ts`) gives no prices and is not a

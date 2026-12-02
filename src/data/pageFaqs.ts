@@ -52,7 +52,7 @@ export const platformFaq: Qa[] = [
   },
   {
     q: "What works today, and what is planned?",
-    a: "In early access today: the Business Brain, the Research Worker and the Product Worker. Planned: a Founder Brain; Marketing, Sales, Finance, Operations and Customer Success Workers; and connections to the tools you already use, each with your permission.",
+    a: "Available today: the Business Brain, the Research Worker and the Product Worker. Planned: a Founder Brain; Marketing, Sales, Finance, Operations and Customer Success Workers; and connections to the tools you already use, each with your permission.",
   },
   {
     q: "Is SoloFactory AI just a chatbot?",
@@ -68,7 +68,7 @@ export const workforceFaq: Qa[] = [
   },
   {
     q: "Which AI Workers are available today?",
-    a: "Two, in early access. The Research Worker proposes customer segments and an ideal customer profile with sources, lists companies to approach and prepares interview guides. The Product Worker turns evidence into small features and writes a requirements document for each. Marketing, Sales, Finance, Operations and Customer Success Workers are planned.",
+    a: "Two, available now. The Research Worker proposes customer segments and an ideal customer profile with sources, lists companies to approach and prepares interview guides. The Product Worker turns evidence into small features and writes a requirements document for each. Marketing, Sales, Finance, Operations and Customer Success Workers are planned.",
   },
   {
     q: "What does an AI business team actually do day to day?",
@@ -84,18 +84,18 @@ export const workforceFaq: Qa[] = [
 export const earlyAccessFaq: Qa[] = [
   {
     q: "Is SoloFactory AI available now?",
-    a: "Yes, in early access. Join the list on this page and we email people in small groups as places open. We do not give a date or guarantee a place.",
+    a: "Yes. Sign-up is open: press Start now, type what you are building, then create a free account. If you are not ready, leave your details on this page and we will email you news.",
   },
   {
     q: "How much does SoloFactory AI cost?",
-    a: "Pricing has not been announced. There is no charge to join the early-access list.",
+    a: "Pricing has not been announced. There is no charge to create an account or to join the list on this page.",
   },
   {
-    q: "Who is early access for?",
+    q: "Who is SoloFactory AI for?",
     a: "Founders building alone or with a very small team. It fits best today if you have built software or a digital product, often with AI tools, and do not have paying customers yet. Founders with only an idea, or a partly built product, are welcome too.",
   },
   {
-    q: "What do I get in early access?",
+    q: "What do I get when I sign up?",
     a: "An account in the SoloFactory app, starting with the Business Brain and the Research and Product Workers: an idea brief, ideal-customer research, companies and public posts to approach, message drafts, interview guides and analysis, commitment tracking and a validation sprint.",
   },
 ];

@@ -43,7 +43,7 @@ const liveCount = journey.filter((j) => j.stage === "early").length;
             <div class="stage__head">
               <span class="stage__n">{String(i + 1).padStart(2, "0")}</span>
               <h2 class="stage__name">{j.name}</h2>
-              <span class:list={["status", j.stage === "early" ? "status--live" : "status--planned"]}>{j.stage === "early" ? "Early Access" : "Planned"}</span>
+              <span class:list={["status", j.stage === "early" ? "status--live" : "status--planned"]}>{j.stage === "early" ? "Available now" : "Planned"}</span>
             </div>
             <div class="stage__body">
               <p class="stage__short">{j.short}</p>
