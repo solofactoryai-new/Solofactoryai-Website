@@ -1,60 +1,20 @@
 ---
-/* The top bar: white since 2026-11-30 (it was black, as in the product, PRD 2.10). The logo,
-   the main pages (the current one marked), Sign in, and one black call to action, which is the
-   only strong thing in the bar. On phones the links fold into a menu. */
+/* The top bar: white since 2026-11-30. Since 2026-12-02 it holds only the logo, Sign in and
+   Sign up: the page links were removed from it (they stay in the footer), so there is no
+   phone menu either. Sign up is the one black button; Sign in is outlined beside it. */
 import Logo from "./Logo.astro";
-import { HOME, app, mainNav } from "../config/site";
-
-const here = Astro.url.pathname.replace(/\/$/, "") || "/";
-const links = mainNav;
+import { HOME, app } from "../config/site";
 ---
 
-<header class="topbar" data-nav>
+<header class="topbar">
   <div class="container topbar__inner">
     <a class="topbar__brand" href={HOME} aria-label="SoloFactory AI, home"><Logo /></a>
-    <nav class="topbar__menu" id="nav-menu" aria-label="Main">
-      <ul class="topbar__links">
-        {links.map((link) => (
-          <li>
-            <a class="topbar__link" href={link.href} aria-current={here === link.href ? "page" : undefined}>{link.label}</a>
-          </li>
-        ))}
-      </ul>
+    <nav class="topbar__menu" aria-label="Account">
       <a class="topbar__signin" href={app.signIn} data-track="cta_nav_sign_in">Sign in</a>
-      <a class="topbar__cta" href={app.start} data-track="cta_nav_start">Start now</a>
+      <a class="topbar__cta" href={app.signUp} data-track="cta_nav_sign_up">Sign up</a>
     </nav>
-    <button
-      class="topbar__toggle"
-      type="button"
-      aria-controls="nav-menu"
-      aria-expanded="false"
-      data-nav-toggle
-    >
-      <span data-nav-label>Menu</span>
-    </button>
   </div>
 </header>
-
-<script>
-  const nav = document.querySelector<HTMLElement>("[data-nav]");
-  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
-  const label = document.querySelector<HTMLElement>("[data-nav-label]");
-
-  const setOpen = (open: boolean) => {
-    nav?.classList.toggle("is-open", open);
-    toggle?.setAttribute("aria-expanded", String(open));
-    if (label) label.textContent = open ? "Close" : "Menu";
-  };
-
-  toggle?.addEventListener("click", () => setOpen(!nav?.classList.contains("is-open")));
-  nav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav?.classList.contains("is-open")) {
-      setOpen(false);
-      toggle?.focus();
-    }
-  });
-</script>
 
 <style>
   .topbar {
@@ -89,69 +49,37 @@ const links = mainNav;
   .topbar__menu {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
   }
 
-  .topbar__links {
-    display: flex;
-    gap: 4px;
-  }
-
-  .topbar__link,
-  .topbar__toggle {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: none;
-    color: var(--topbar-text);
-    font: inherit;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .topbar__link[aria-current="page"] {
-    background: var(--topbar-hover);
-  }
-
-  .topbar__link:hover,
-  .topbar__toggle:hover,
-  .topbar__toggle[aria-expanded="true"] {
-    background: var(--topbar-hover);
-  }
-
-  /* Sign in is a plain link; the call to action beside it is black, so it stands out on white. */
-  .topbar__signin {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 6px;
-    color: var(--topbar-text);
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .topbar__signin:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
+  /* Two pills of the same size: Sign in outlined, Sign up black. */
+  .topbar__signin,
   .topbar__cta {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    padding: 0 14px;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid transparent;
     border-radius: 999px;
-    background: var(--action);
-    color: var(--action-text);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .topbar__signin {
+    border-color: var(--border);
+    color: var(--topbar-text);
+  }
+
+  .topbar__signin:hover {
+    background: var(--topbar-hover);
+  }
+
+  .topbar__cta {
+    background: var(--action);
+    color: var(--action-text);
   }
 
   .topbar__cta:hover {
@@ -162,55 +90,19 @@ const links = mainNav;
     outline-offset: 3px;
   }
 
-  .topbar__toggle {
-    display: none;
-    min-height: 44px;
-  }
-
-  @media (max-width: 860px) {
-    .topbar__toggle {
-      display: inline-flex;
+  @media (max-width: 420px) {
+    .topbar__inner {
+      gap: 8px;
     }
 
     .topbar__menu {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      left: 0;
-      display: none;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-      max-height: calc(100vh - var(--topbar-height));
-      overflow-y: auto;
-      padding: 8px var(--gutter) 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--topbar);
-      box-shadow: var(--shadow-2);
+      gap: 6px;
     }
 
-    .topbar__links {
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .topbar__link,
-    .topbar__signin {
-      width: 100%;
-      min-height: 44px;
-    }
-
-    .topbar__signin {
-      padding: 0 12px;
-    }
-
+    .topbar__signin,
     .topbar__cta {
-      justify-content: center;
-      min-height: 48px;
-    }
-
-    .topbar.is-open .topbar__menu {
-      display: flex;
+      padding: 0 12px;
+      font-size: 14px;
     }
   }
 </style>

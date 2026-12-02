@@ -38,21 +38,15 @@ export const compareRoutes = {
 export const APP_URL = "https://app.solofactory.ai";
 export const app = {
   signIn: `${APP_URL}/accounts/login/`,
+  signUp: `${APP_URL}/accounts/register/`,
   start: `${APP_URL}/`,
 } as const;
 
 /* The guides (2026-11-30) are under /guides. Each guide's address comes from its slug
    (src/data/guides), and the sitemap adds them itself (src/pages/sitemap.xml.ts). */
 
-/* The top bar: six pages in the middle (Investors added 2026-11-29), early access on the right. */
-export const mainNav = [
-  { href: routes.platform, label: "Platform" },
-  { href: routes.howItWorks, label: "How It Works" },
-  { href: routes.workforce, label: "AI Workforce" },
-  { href: routes.vision, label: "Vision" },
-  { href: routes.about, label: "About" },
-  { href: routes.investors, label: "Investors" },
-];
+/* The top bar holds no page links since 2026-12-02: only Sign in and Sign up (Nav.astro).
+   The pages are linked from the footer. */
 
 /* Pages listed in sitemap.xml (paths on solofactory.ai). */
 export const sitemapPaths = [
