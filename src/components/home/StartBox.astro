@@ -59,15 +59,16 @@ const groups = [
         <label class="visually-hidden" for="start-text">Tell us what you are building</label>
         <textarea
           id="start-text"
-          rows="3"
+          rows="1"
           maxlength="4000"
           required
           placeholder="For example: I built an app for bakeries and I have no paying customers yet…"></textarea>
-        <div class="start__actions">
-          <span class="start__hint">Type what you are building first. Create your free account after.</span>
-          <button class="button start__send" type="submit" data-track="cta_home_box_send">Send</button>
-        </div>
+        <button class="start__send" type="submit" data-track="cta_home_box_send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg>
+          <span class="visually-hidden">Send</span>
+        </button>
       </div>
+      <p class="start__hint">Type what you are building first. Create your free account after.<span class="start__keys"> Enter sends. Shift+Enter starts a new line.</span></p>
     </form>
 
     <div class="start__groups">
@@ -89,6 +90,26 @@ const groups = [
   /* A shortcut only puts its starting line in the box; nothing is sent until Send. */
   const box = document.querySelector<HTMLTextAreaElement>("#start-text");
 
+  /* The box is one line and grows with what is typed, up to the height the styles allow,
+     then scrolls inside (the same as the app's box, D-298 in solofactory-ai). */
+  const grow = () => {
+    if (!box) return;
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight}px`;
+  };
+  box?.addEventListener("input", grow);
+  grow();
+
+  /* Enter sends, Shift+Enter starts a new line. On a phone or tablet the keyboard's Enter
+     starts a new line and the arrow sends. Never while a word is still being composed. */
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  box?.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || touch) return;
+    if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+    event.preventDefault();
+    if (box.value.trim()) box.form?.requestSubmit();
+  });
+
   /* Send: open the app's front page with the words after "#say=" (never sent to a server). */
   document.querySelector<HTMLFormElement>("[data-start-form]")?.addEventListener("submit", (event) => {
     const form = event.currentTarget as HTMLFormElement;
@@ -101,6 +122,7 @@ const groups = [
     chip.addEventListener("click", () => {
       if (!box) return;
       box.value = chip.dataset.startFill ?? "";
+      grow();
       box.focus();
       box.setSelectionRange(box.value.length, box.value.length);
     });
@@ -146,8 +168,10 @@ const groups = [
 
   .start__box {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
     gap: 8px;
-    padding: 14px 14px 12px 18px;
+    padding: 10px 10px 10px 18px;
     border: 1px solid var(--border);
     border-radius: 20px;
     background: var(--surface);
@@ -160,36 +184,58 @@ const groups = [
 
   .start__box textarea {
     width: 100%;
-    min-height: 84px;
-    padding: 6px 0;
+    min-height: 40px;
+    max-height: 220px;
+    padding: 7px 0;
     border: 0;
     background: transparent;
     color: var(--text);
     font: inherit;
     font-size: 17px;
     line-height: 1.5;
-    resize: vertical;
+    resize: none;
+    overflow-y: auto;
   }
 
   .start__box textarea:focus {
     outline: none;
   }
 
-  .start__actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
   .start__hint {
+    margin-top: 10px;
     color: var(--text-secondary);
     font-size: 13px;
+    text-align: center;
   }
 
+  /* Send, as an arrow in a circle. */
   .start__send {
-    flex: none;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 0;
     border-radius: 999px;
+    background: var(--text);
+    color: var(--surface);
+    cursor: pointer;
+  }
+
+  .start__send:hover {
+    opacity: 0.85;
+  }
+
+  .start__send svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* On a phone the keyboard's Enter starts a new line, so this line is not shown. */
+  @media (pointer: coarse) {
+    .start__keys {
+      display: none;
+    }
   }
 
   /* The shortcuts: four groups in columns with a hairline between them, as a row of tools. */
@@ -261,20 +307,14 @@ const groups = [
       min-height: 44px;
     }
 
-    /* The hint above, Send on the right at its own width. */
-    .start__actions {
-      display: grid;
-      justify-items: end;
-    }
-
-    .start__hint {
-      justify-self: start;
-    }
-
     .start__send {
-      width: auto;
+      width: 44px;
+      height: 44px;
+    }
+
+    .start__box textarea {
       min-height: 44px;
-      padding-inline: 24px;
+      padding: 9px 0;
     }
 
     .start__group {
