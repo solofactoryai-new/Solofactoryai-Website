@@ -31,11 +31,14 @@ export const compareRoutes = {
 } as const;
 
 /* The app (production, D-219 in solofactory-ai): sign-up is open there, so the main buttons
-   start a founder straight away. The early-access page stays for anyone not ready yet. */
+   start a founder straight away. Since 2026-12-02 (D-283 in solofactory-ai) the app's front
+   page shows a message box before the account: Start now goes there, so a visitor types what
+   they are building first and creates the account after. Sign in goes straight to sign-in.
+   The early-access page stays for anyone not ready yet. */
 export const APP_URL = "https://app.solofactory.ai";
 export const app = {
   signIn: `${APP_URL}/accounts/login/`,
-  start: `${APP_URL}/accounts/register/`,
+  start: `${APP_URL}/`,
 } as const;
 
 /* The guides (2026-11-30) are under /guides. Each guide's address comes from its slug

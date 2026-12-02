@@ -1,0 +1,284 @@
+---
+/* The homepage's first screen since 2026-12-02 (the founder: "I want website like genspark"):
+   the message box in the middle of the page, with shortcuts in groups under it, and nothing
+   else above the fold. Genspark's home page is the reference for the layout only; the words,
+   the colours and the logo are SoloFactory AI's own.
+
+   The box is the app's own first step (D-283 in solofactory-ai): Send opens the app's front
+   page with the visitor's words after "#say=" in the address. That part of an address never
+   reaches a server; the app's page reads it in the browser, puts the words in its own box and
+   carries on to Create an account, where the words wait. The website stores nothing and reads
+   nothing. Without scripts, Send simply opens the app's front page. Each shortcut only puts a
+   starting line in the box.
+
+   Every shortcut names something the product does today (src/data/pageFaqs.ts): the idea
+   brief, ideal-customer research, companies and public posts to approach, message drafts,
+   interview guides, and the Brain's advice. */
+import { app } from "../../config/site";
+
+const groups = [
+  {
+    title: "Where you are",
+    items: [
+      { label: "I have an idea", text: "I have an idea: " },
+      { label: "I built a product", text: "I built a product and have no paying customers yet. It is " },
+      { label: "I have customers", text: "I already have customers. " },
+    ],
+  },
+  {
+    title: "Find customers",
+    items: [
+      { label: "Who needs this?", text: "Help me work out who needs this: " },
+      { label: "People talking about it", text: "Find people talking online about this problem: " },
+    ],
+  },
+  {
+    title: "Talk to them",
+    items: [
+      { label: "Draft my first message", text: "Draft a first message to a possible customer for " },
+      { label: "Prepare an interview", text: "Prepare questions for a customer interview about " },
+    ],
+  },
+  {
+    title: "Decide",
+    items: [
+      { label: "Is it worth building?", text: "Tell me honestly whether this is worth building: " },
+      { label: "What do I do next?", text: "This is where I am. What should I do next? " },
+    ],
+  },
+];
+---
+
+<section class="start" id="top" aria-labelledby="start-title">
+  <div class="container start__inner">
+    <p class="start__brand">Build Your Business. Not Your Team.</p>
+    <h1 class="start__title" id="start-title">What are you building?</h1>
+
+    <form class="start__form" method="get" action={app.start} data-start-form data-app={app.start}>
+      <div class="start__box">
+        <label class="visually-hidden" for="start-text">Tell us what you are building</label>
+        <textarea
+          id="start-text"
+          rows="3"
+          maxlength="4000"
+          required
+          placeholder="For example: I built an app for bakeries and I have no paying customers yet…"></textarea>
+        <div class="start__actions">
+          <span class="start__hint">Type what you are building first. Create your free account after.</span>
+          <button class="button start__send" type="submit" data-track="cta_home_box_send">Send</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="start__groups">
+      {groups.map((g) => (
+        <div class="start__group" role="group" aria-label={g.title}>
+          <p class="start__group-title">{g.title}</p>
+          <div class="start__chips">
+            {g.items.map((i) => (
+              <button type="button" class="start__chip" data-start-fill={i.text}>{i.label}</button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  /* A shortcut only puts its starting line in the box; nothing is sent until Send. */
+  const box = document.querySelector<HTMLTextAreaElement>("#start-text");
+
+  /* Send: open the app's front page with the words after "#say=" (never sent to a server). */
+  document.querySelector<HTMLFormElement>("[data-start-form]")?.addEventListener("submit", (event) => {
+    const form = event.currentTarget as HTMLFormElement;
+    const words = (box?.value ?? "").trim();
+    if (!words) return;
+    event.preventDefault();
+    window.location.href = `${form.dataset.app}#say=${encodeURIComponent(words)}`;
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-start-fill]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (!box) return;
+      box.value = chip.dataset.startFill ?? "";
+      box.focus();
+      box.setSelectionRange(box.value.length, box.value.length);
+    });
+  });
+</script>
+
+<style>
+  /* The first screen: the box in the middle, whatever the height of the window. */
+  .start {
+    display: grid;
+    align-items: center;
+    min-height: calc(100vh - var(--topbar-height) - 40px);
+    padding: clamp(32px, 6vh, 72px) 0 clamp(48px, 8vh, 96px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .start__inner {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .start__brand {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .start__title {
+    font-size: clamp(32px, 4.6vw, 52px);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .start__form {
+    width: 100%;
+    max-width: 760px;
+    margin-top: 12px;
+    text-align: left;
+  }
+
+  .start__box {
+    display: grid;
+    gap: 8px;
+    padding: 14px 14px 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+
+  .start__box:focus-within {
+    border-color: var(--border-strong);
+  }
+
+  .start__box textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 17px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .start__box textarea:focus {
+    outline: none;
+  }
+
+  .start__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .start__hint {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .start__send {
+    flex: none;
+    border-radius: 999px;
+  }
+
+  /* The shortcuts: four groups in columns with a hairline between them, as a row of tools. */
+  .start__groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 920px;
+    margin-top: 28px;
+  }
+
+  .start__group {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 4px 16px;
+    border-left: 1px solid var(--border);
+  }
+
+  .start__group:first-child {
+    border-left: 0;
+  }
+
+  .start__group-title {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .start__chips {
+    display: grid;
+    gap: 8px;
+  }
+
+  .start__chip {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s var(--ease);
+  }
+
+  .start__chip:hover {
+    background: var(--surface-2);
+  }
+
+  @media (max-width: 900px) {
+    .start {
+      min-height: 0;
+    }
+
+    .start__groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 0;
+    }
+
+    .start__group:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .start__chip {
+      min-height: 44px;
+    }
+
+    /* The hint above, Send on the right at its own width. */
+    .start__actions {
+      display: grid;
+      justify-items: end;
+    }
+
+    .start__hint {
+      justify-self: start;
+    }
+
+    .start__send {
+      width: auto;
+      min-height: 44px;
+      padding-inline: 24px;
+    }
+
+    .start__group {
+      padding: 0 10px;
+    }
+  }
+</style>

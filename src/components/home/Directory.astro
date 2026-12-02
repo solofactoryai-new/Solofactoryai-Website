@@ -1,0 +1,123 @@
+---
+/* Under the first screen since 2026-12-02: a plain directory of what is on the site, in
+   columns, as Genspark's home page ends with one (the layout only). Every link leads to a
+   page that exists: the twelve guides by topic, the comparison pages and the product pages.
+   Nothing here is invented: titles come from src/data/guides, addresses from src/config/site. */
+import { compareRoutes, routes } from "../../config/site";
+import { guides, topics } from "../../data/guides";
+
+const columns = topics
+  .map((t) => ({
+    title: t.topic,
+    links: guides.filter((g) => g.topic === t.topic).map((g) => ({ href: `${routes.guides}/${g.slug}`, label: g.title })),
+  }))
+  .filter((c) => c.links.length);
+
+const more = [
+  {
+    title: "The product",
+    links: [
+      { href: routes.platform, label: "Platform" },
+      { href: routes.howItWorks, label: "How It Works" },
+      { href: routes.workforce, label: "AI Workforce" },
+      { href: routes.vision, label: "Our Vision" },
+    ],
+  },
+  {
+    title: "Compare",
+    links: [
+      { href: compareRoutes.polsia, label: "SoloFactory AI vs Polsia" },
+      { href: compareRoutes.cofounder, label: "SoloFactory AI vs Cofounder" },
+      { href: compareRoutes.marblism, label: "SoloFactory AI vs Marblism" },
+      { href: compareRoutes.polsiaAlternatives, label: "Polsia alternatives" },
+    ],
+  },
+];
+---
+
+<section class="directory" aria-labelledby="directory-title">
+  <div class="container">
+    <div class="directory__head">
+      <h2 class="directory__title" id="directory-title">Guides</h2>
+      <a class="directory__all" href={routes.guides}>Browse all guides</a>
+    </div>
+    <div class="directory__grid">
+      {[...columns, ...more].map((c) => (
+        <nav class="directory__col" aria-label={c.title}>
+          <p class="directory__col-title">{c.title}</p>
+          <ul>
+            {c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .directory {
+    padding: clamp(56px, 7vw, 96px) 0;
+  }
+
+  .directory__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .directory__title {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .directory__all {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .directory__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 40px;
+    margin-top: 32px;
+  }
+
+  .directory__col-title {
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .directory__col ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .directory__col a {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .directory__col a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .directory__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -22,7 +22,7 @@ npm run preview    # serves dist/ to check the production build
 | Path | What it is |
 |---|---|
 | `src/pages/` | The pages: `index` (home), `platform`, `how-it-works`, `ai-workforce`, `vision`, `about`, `early-access`, `investors`, `privacy`, `compare/` (the comparison pages), `guides/` (the guides) and `sitemap.xml` |
-| `src/components/home/` | The homepage sections, in the order of the rebuild brief (2026-11-22) |
+| `src/components/home/` | The homepage sections. Since 2026-12-02 the homepage is `StartBox` (the message box with shortcuts, as the first screen), `Founder`, `VisionClose`, `Directory` and `Faq`; the earlier sections of the rebuild brief (2026-11-22) are kept in the folder and are not on the page |
 | `src/components/` | `Nav`, `Footer`, `Logo`, `Icon`, `EarlyAccessForm`, and `ui/` (`PageHero`, `CtaBand`) |
 | `src/data/` | What exists today and what is planned: `workers.ts` (the AI Workers) and `journey.ts` (the eight stages). Check the live product before marking anything Early Access |
 | `src/config/` | `site.ts` (every page's address, the menu, the sitemap) and `waitlist.ts` (the Google Form) |
@@ -36,6 +36,20 @@ npm run preview    # serves dist/ to check the production build
 Icons are [Lucide](https://lucide.dev) shapes (ISC licence), inlined in `Icon.astro`. The font is
 Inter, served from the site itself through Fontsource (SIL Open Font Licence): no request goes to a
 third-party font service.
+
+## The homepage's message box
+
+Since 2026-12-02 (the founder: "I want website like genspark"; Genspark's home page is the
+reference for the layout only) the homepage opens with a message box and shortcuts under it.
+
+- **Send** opens the app's front page (`app.start` in `src/config/site.ts`) with the visitor's
+  words after `#say=` in the address. That part of an address never reaches a server. The app
+  (D-279 in `solofactory-ai`) puts the words in its own box and carries on to Create an account.
+  The website stores nothing. **The app must have D-279 live before this site is published**, or
+  the words are dropped.
+- **A shortcut** only puts a starting line in the box. Each names something the product does
+  today; change them with the product, never ahead of it.
+- Every Start now button goes to the app's front page, not to Create an account.
 
 ## Design
 

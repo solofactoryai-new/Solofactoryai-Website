@@ -6,6 +6,8 @@
    3. the brand promise: "Build Your Business. Not Your Team."
    Since 2026-11-29 (the founder kept the vision and the brand line), one closing line on where
    it starts today: "It starts with your first paying customers."
+   Since 2026-12-02, one line under the buttons says what Start now leads to: the app's
+   message box first, the free account after.
    The headline spans the full width; the Brain picture sits beside the supporting lines. */
 import Icon from "../Icon.astro";
 import BrainVisual from "./BrainVisual.astro";
@@ -31,6 +33,7 @@ import { app, routes } from "../../config/site";
           <a class="button" href={app.start} data-track="cta_hero_start">Start now <Icon name="arrow-right" /></a>
           <a class="button button--secondary" href={routes.platform} data-track="cta_hero_platform">Explore the Platform</a>
         </div>
+        <p class="hero__start-note">Type what you are building first. Create your free account after.</p>
         <p class="hero__closing">It starts with your first paying customers.</p>
       </div>
 
@@ -111,6 +114,13 @@ import { app, routes } from "../../config/site";
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
+  }
+
+  /* What Start now leads to (2026-12-02): the app's message box, then the account. */
+  .hero__start-note {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 15px;
   }
 
   .hero__closing {

@@ -1,0 +1,53 @@
+---
+/* The vision, kept on the homepage at the founder's word (2026-12-02), below the message box
+   and the founder's story. The words are the hero's, unchanged (the message ladder of
+   2026-11-22): a vision, never a promise of income, so it always starts with "Imagine". */
+import { routes } from "../../config/site";
+---
+
+<section class="section section--line vision-close" aria-labelledby="vision-close-title">
+  <div class="container">
+    <p class="eyebrow">Our vision</p>
+    <h2 class="vision-close__title" id="vision-close-title">
+      Imagine a world where anyone can own a company <span class="vision-close__soft">that pays them.</span>
+    </h2>
+    <p class="vision-close__sub">
+      A world where a single person with an idea can build, launch and operate a business with
+      the help of an AI workforce.
+    </p>
+    <p class="vision-close__brand">Build Your Business. Not Your Team.</p>
+    <p><a class="button button--secondary" href={routes.vision} data-track="cta_home_vision">Read our vision</a></p>
+  </div>
+</section>
+
+<style>
+  .vision-close__title {
+    max-width: 18ch;
+    font-size: clamp(36px, 5.4vw, 72px);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .vision-close__soft {
+    color: var(--text-secondary);
+  }
+
+  .vision-close__sub {
+    max-width: 34ch;
+    margin-top: 28px;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .vision-close__brand {
+    margin: 24px 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+</style>
