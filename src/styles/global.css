@@ -195,36 +195,38 @@ a {
   background: var(--surface);
 }
 
-/* --- Type ---------------------------------------------------------------- */
+/* --- Type ----------------------------------------------------------------
+   Since 2026-12-02 (the founder: Genspark's sizes, Inter kept) the scale is small and plain:
+   headings near 32px in bold with almost no tightening, running text at 16px. */
 
 .eyebrow {
   margin-bottom: 20px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .display {
-  font-size: clamp(44px, 7vw, 88px);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: clamp(30px, 4.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .h2 {
   max-width: 22ch;
-  font-size: clamp(32px, 4.4vw, 56px);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .h3 {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
@@ -235,8 +237,8 @@ a {
 .lead {
   max-width: 62ch;
   color: var(--text-secondary);
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.65;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
 }
 
 .muted {
@@ -248,7 +250,7 @@ a {
   gap: 18px;
   max-width: 62ch;
   color: var(--text-secondary);
-  font-size: clamp(17px, 1.4vw, 19px);
+  font-size: 16px;
   line-height: 1.7;
 }
 
