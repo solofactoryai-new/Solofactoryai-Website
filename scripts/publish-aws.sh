@@ -63,6 +63,9 @@ for p in "${PAGES[@]}"; do KEEP+=(--exclude "$p"); done
   --cache-control "public, max-age=31536000, immutable"
 "${AWS[@]}" s3 cp dist "s3://$BUCKET" --recursive --only-show-errors \
   --exclude "*" --include "*.webp" --exclude "_astro/*" --content-type image/webp --cache-control "no-cache"
+# The founder's contact file (/rajesh, the visiting card QR): phones open it as a contact.
+"${AWS[@]}" s3 cp dist "s3://$BUCKET" --recursive --only-show-errors \
+  --exclude "*" --include "*.vcf" --exclude "_astro/*" --content-type "text/vcard" --cache-control "no-cache"
 "${AWS[@]}" s3 cp dist/sitemap.xml "s3://$BUCKET/sitemap.xml" --only-show-errors \
   --content-type application/xml --cache-control "no-cache"
 

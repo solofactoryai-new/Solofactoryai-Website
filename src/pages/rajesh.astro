@@ -1,0 +1,214 @@
+---
+/* The founder's contact page, the one QR code on the visiting card points here (founder's
+   choice, 2026-12-04, for the PSG Products Expo, stall D27). One tap to save the contact,
+   WhatsApp, call, email, LinkedIn or X. Not in the sitemap and not indexed: it is for people
+   who scanned the card. The contact file is public/rajesh.vcf. */
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import { founderLinks, founderName } from "../data/founder";
+import { app } from "../config/site";
+
+const phone = "+919363225025";
+const phoneShown = "+91 93632 25025";
+const email = "rajesh.dayalan@solofactory.ai";
+const waText = encodeURIComponent("Hi Rajesh, I scanned your SoloFactory AI card.");
+const linkedin = founderLinks.find((l) => l.name === "LinkedIn")!.href;
+const x = founderLinks.find((l) => l.name === "X")!.href;
+
+const links = [
+  { label: "WhatsApp", sub: phoneShown, href: `https://wa.me/${phone.slice(1)}?text=${waText}`, icon: "wa" },
+  { label: "Call", sub: phoneShown, href: `tel:${phone}`, icon: "call" },
+  { label: "Email", sub: email, href: `mailto:${email}`, icon: "mail" },
+  { label: "LinkedIn", sub: "Rajesh Dayalan", href: linkedin, icon: "in" },
+  { label: "X", sub: "@RajeshDaya32586", href: x, icon: "x" },
+  { label: "Website", sub: "www.solofactory.ai", href: "/", icon: "web" },
+];
+
+const icons: Record<string, string> = {
+  wa: `<path d="M13.6 2.3A7.9 7.9 0 0 0 1.1 11.8L0 16l4.3-1.1a7.9 7.9 0 0 0 3.8 1h0a7.9 7.9 0 0 0 5.5-13.6M8.1 14.5a6.6 6.6 0 0 1-3.4-.9l-.2-.1-2.5.7.7-2.5-.2-.3a6.6 6.6 0 1 1 5.6 3.1m3.6-4.9c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1l-.6.8c-.1.1-.2.1-.4 0a5.4 5.4 0 0 1-2.7-2.3c-.2-.3.2-.3.6-1.1q.1-.2 0-.4l-.6-1.5c-.2-.4-.3-.3-.5-.3h-.4a.8.8 0 0 0-.6.3 2.4 2.4 0 0 0-.7 1.8 4.2 4.2 0 0 0 .9 2.2 9.6 9.6 0 0 0 3.7 3.2c1.4.6 1.9.6 2.6.5a2.2 2.2 0 0 0 1.4-1 1.8 1.8 0 0 0 .1-1q-.1-.1-.4-.2"/>`,
+  call: `<path d="M3.7 1.3a.7.7 0 0 0-1-.1L1.6 2.3c-.5.5-.7 1.2-.5 1.8a17.6 17.6 0 0 0 4.2 6.6 17.6 17.6 0 0 0 6.6 4.2c.6.2 1.3 0 1.8-.5l1-1a.7.7 0 0 0 0-1l-2.4-1.9a.7.7 0 0 0-.6-.1l-2.2.6a1.7 1.7 0 0 1-1.7-.5L5.4 8.1a1.7 1.7 0 0 1-.5-1.7l.6-2.2a.7.7 0 0 0-.1-.6z"/>`,
+  mail: `<path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>`,
+  in: `<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>`,
+  x: `<path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>`,
+  web: `<path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855q-.215.403-.395.872c.705.157 1.472.257 2.282.287zM4.249 3.539q.214-.577.481-1.078a7 7 0 0 1 .597-.933A7 7 0 0 0 3.051 3.05q.544.277 1.198.49zM3.509 7.5c.036-1.07.188-2.087.436-3.008a9 9 0 0 1-1.565-.667A6.96 6.96 0 0 0 1.018 7.5zm1.4-2.741a12.3 12.3 0 0 0-.4 2.741H7.5V5.091c-.91-.03-1.783-.145-2.591-.332M8.5 5.09V7.5h2.99a12.3 12.3 0 0 0-.399-2.741c-.808.187-1.681.301-2.591.332zM4.51 8.5c.035.987.176 1.914.399 2.741A13.6 13.6 0 0 1 7.5 10.91V8.5zm3.99 0v2.409c.91.03 1.783.145 2.591.332.223-.827.364-1.754.4-2.741zm-3.282 3.696q.18.469.395.872c.552 1.035 1.218 1.65 1.887 1.855V11.91c-.81.03-1.577.13-2.282.287zm.11 2.276a7 7 0 0 1-.598-.933 9 9 0 0 1-.481-1.079 8.4 8.4 0 0 0-1.198.49 7 7 0 0 0 2.276 1.522zm-1.383-2.964A13.4 13.4 0 0 1 3.508 8.5h-2.49a6.96 6.96 0 0 0 1.362 3.675c.47-.258.995-.482 1.565-.667m6.728 2.964a7 7 0 0 0 2.275-1.521 8.4 8.4 0 0 0-1.197-.49 9 9 0 0 1-.481 1.078 7 7 0 0 1-.597.933M8.5 11.909v3.014c.67-.204 1.335-.82 1.887-1.855q.216-.403.395-.872A12.6 12.6 0 0 0 8.5 11.91zm3.555-.401c.57.185 1.095.409 1.565.667A6.96 6.96 0 0 0 14.982 8.5h-2.49a13.4 13.4 0 0 1-.437 3.008M14.982 7.5a6.96 6.96 0 0 0-1.362-3.675c-.47.258-.995.482-1.565.667.248.92.4 1.938.437 3.008zM11.27 2.461q.266.502.482 1.078a8.4 8.4 0 0 0 1.196-.49 7 7 0 0 0-2.275-1.52c.218.283.418.597.597.932m-.488 1.343a8 8 0 0 0-.395-.872C9.835 1.897 9.17 1.282 8.5 1.077V4.09c.81-.03 1.577-.13 2.282-.287z"/>`,
+};
+---
+
+<Base
+  title={`${founderName}, Founder of SoloFactory AI`}
+  description="Save Rajesh Dayalan's contact, or reach him on WhatsApp, phone, email, LinkedIn or X."
+  noindex
+>
+  <main class="card">
+    <a class="brand" href="/" aria-label="SoloFactory AI home"><Logo /></a>
+
+    <div class="photo" role="img" aria-label={founderName}></div>
+    <h1>{founderName}</h1>
+    <p class="role">Founder, SoloFactory AI</p>
+
+    <a class="save" href="/rajesh.vcf" download="Rajesh-Dayalan.vcf">Save contact</a>
+
+    <ul class="links">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" set:html={icons[l.icon]} />
+            <span class="txt"><strong>{l.label}</strong><span>{l.sub}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <section class="vision">
+      <p class="label">Our vision</p>
+      <p class="line">Imagine a world where anyone can own a company that pays them.</p>
+      <a class="try" href={app.start}>Try SoloFactory AI</a>
+    </section>
+
+    <p class="addr">SoloFactory AI · 1111B S Governors Ave, Ste 23511, Dover, Delaware, USA 19904</p>
+  </main>
+</Base>
+
+<style>
+  .card {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+    text-align: center;
+    color: var(--text);
+  }
+
+  .brand {
+    display: inline-block;
+    color: var(--text);
+    text-decoration: none;
+    margin-bottom: 28px;
+  }
+
+  .photo {
+    display: block;
+    margin: 0 auto;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    /* The photo is a tall portrait; zoom in on the face. */
+    background: #e9e9e9 url("/founder/rajesh-dayalan.webp") no-repeat;
+    background-size: 230% auto;
+    background-position: 43% 7%;
+    border: 1px solid var(--border);
+  }
+
+  h1 {
+    margin: 14px 0 4px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .save {
+    display: block;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    background: var(--action);
+    color: var(--action-text);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .save:hover {
+    background: var(--action-hover);
+  }
+
+  .links {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    text-decoration: none;
+    text-align: left;
+    background: var(--surface);
+  }
+
+  .links a:hover {
+    background: var(--bg-secondary);
+  }
+
+  .txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .txt strong {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .txt span {
+    font-size: 13px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vision {
+    margin-top: 28px;
+    padding: 24px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--strip);
+    color: var(--strip-text);
+  }
+
+  .label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--strip-muted);
+  }
+
+  .line {
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .try {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: var(--radius-md);
+    background: #fff;
+    color: #080808;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .addr {
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+  }
+</style>
